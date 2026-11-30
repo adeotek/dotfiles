@@ -10,7 +10,7 @@ provider-agnostic Go coding agent. Deployed to `$XDG_CONFIG_HOME/moca/`
 | File | Destination | Behaviour on re-run |
 |---|---|---|
 | `moca/config.jsonc` | `moca/config.jsonc` | first run copied; on override **merged with `--live-wins`** |
-| `moca/AGENTS.md` | `moca/AGENTS.md` | seeded only if missing |
+| `moca/AGENTS.md` | `moca/AGENTS.md` | first run copied; on override **replaced with a `.bak` backup only if it differs** |
 | `moca/prompts/*.md` | `moca/prompts/` | seeded only if missing |
 | `moca/skills/*/` | `moca/skills/` | seeded per-skill only if missing |
 
@@ -22,7 +22,9 @@ only contain documented ones.
 
 `moca/AGENTS.md` is the global instruction file moca loads into every session
 (from the config dir; a trusted project's `AGENTS.md`/`CLAUDE.md` loads in
-addition). It is never overwritten, so local edits survive re-runs.
+addition). A normal re-run leaves it alone; an explicit override replaces it
+(after keeping the previous version as `AGENTS.md.bak.<epoch>`) only when it
+differs from the template.
 
 `moca/skills/*/` holds agent skills (e.g. `dotnet-unit-testing`); each is
 seeded only if its `SKILL.md` is missing, so an existing skill stays the user's
