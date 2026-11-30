@@ -63,6 +63,12 @@ before renaming or changing a signature.
   a visible browser is needed, and only for pages `web` cannot render (JS-driven
   or logged in).
 
+## Git
+
+- When switching to `main`, updating it, and pruning branches deleted from the
+  remote, use the `git omblp` alias (checkout main, `fetch --prune`, delete gone
+  local branches, fast-forward main).
+
 ## Project context and skills
 
 - Another `AGENTS.md` loads only from the workdir root, and only in a trusted
