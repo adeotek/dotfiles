@@ -5,14 +5,15 @@
 #
 # Deploys the moca configuration to <config dir>/moca/:
 # - config.jsonc with the default model/provider/limits setup
-# - AGENTS.md with global instructions for every session (seeded only if missing)
+# - AGENTS.md with global instructions for every session (seeded only if
+#   missing, replaced with a .bak backup on an explicit override)
 # - prompts/ with saved slash-command templates (code review, debugging,
 #   documenting code)
 # - skills/ with agent skills (seeded only if missing)
 # Follows the same pattern as opencode-setup.sh / pi-setup.sh: files are
-# copied, not stowed, and an existing config is never clobbered — on an
-# explicit override it is MERGED so the model saved by /model, a personal
-# shell allowlist and extra providers survive.
+# copied, not stowed. On an explicit override config.jsonc is MERGED so the
+# model saved by /model, a personal shell allowlist and extra providers
+# survive; AGENTS.md is replaced after a .bak backup.
 ###
 
 # Copy skill subdirectories from source to dest if SKILL.md doesn't already exist
@@ -41,6 +42,40 @@ copy_skills_if_missing() {
       cecho "yellow" "DRY-RUN: cp -r $src_subdir $dest_subdir/ (if not exists)"
     fi
   done
+}
+
+# Deploy the global AGENTS.md: create it when missing, back it up and replace
+# it on an explicit override when it differs from the template, leave it alone
+# otherwise.
+# Usage: deploy_agents_md <template> <live>
+deploy_agents_md() {
+  local tpl="$1"
+  local live="$2"
+  if [[ -f "$live" ]] && [[ "$MOCA_OVERRIDE_CONFIG" != true ]]; then
+    cecho "yellow" "AGENTS.md already exists at $live"
+    return 0
+  fi
+  if [[ "$DRY_RUN" -eq "1" ]]; then
+    cecho "yellow" "DRY-RUN: cp $tpl $live (if not exists or differs; backed up when replaced)"
+    return 0
+  fi
+  if [[ -f "$live" ]]; then
+    if cmp -s "$tpl" "$live"; then
+      cecho "yellow" "AGENTS.md already up to date at $live"
+      return 0
+    fi
+    if cp "$live" "$live.bak.$(date +%s)" && cp "$tpl" "$live"; then
+      cecho "green" "Replaced $live (previous version kept as AGENTS.md.bak.*)"
+    else
+      cecho "red" "Failed to replace $live; existing file kept."
+    fi
+    return 0
+  fi
+  if cp "$tpl" "$live"; then
+    cecho "green" "Created $live"
+  else
+    cecho "red" "Failed to create $live."
+  fi
 }
 
 # Init
@@ -106,8 +141,9 @@ else
 fi
 
 # Create the global AGENTS.md file if it doesn't exist — global instructions
-# loaded into every session. The user's own file is never overwritten.
-copy_files_if_missing "$RDIR/moca" "$MOCA_CONFIG_DIR" "AGENTS.md"
+# loaded into every session. On an explicit override the template replaces it
+# and the user's previous file is kept as AGENTS.md.bak.<epoch>.
+deploy_agents_md "$RDIR/moca/AGENTS.md" "$MOCA_CONFIG_DIR/AGENTS.md"
 
 # Create missing slash-command prompt templates (a template that already
 # exists is the user's from then on, like the moca-seeded /create-command)
