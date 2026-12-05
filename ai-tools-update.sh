@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ###
-# Update AI tools (claude, opencode, pi, moca, paseo, graphify, rtk) and their plugins/extensions
+# Update AI tools (claude, agy, opencode, pi, moca, paseo, graphify, rtk) and their plugins/extensions
 # Usage: ./ai-tools-update.sh [--dry-run]
 ###
 
@@ -34,6 +34,11 @@ if has claude; then
   else
     echo "  jq not found — skipping plugin updates"
   fi
+fi
+
+if has agy; then
+  section "agy"
+  run agy agy update
 fi
 
 if has opencode; then

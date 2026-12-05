@@ -38,6 +38,7 @@ declare CONSOLE_TASKS=(
 
 declare CONSOLE_EXTRA_TASKS=(
   "ansible"
+  "antigravity-cli"
   "aws-cli"
   "bash"
   "claude-code"
@@ -123,6 +124,7 @@ declare -A MENU_OPTIONS=(
 
 declare -A TASK_TYPES=(
   ["ansible"]="install"
+  ["antigravity-cli"]="setup"
   ["aws-cli"]="install"
   ["base-tools"]="install"
   ["bash"]="setup"

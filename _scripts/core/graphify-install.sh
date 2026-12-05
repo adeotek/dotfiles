@@ -71,6 +71,19 @@ if command -v claude >/dev/null 2>&1; then
   fi
 fi
 
+# Register the Antigravity skill (~/.gemini/antigravity/skills/graphify/SKILL.md)
+if command -v agy >/dev/null 2>&1 || [[ -d "$HOME/.gemini/antigravity" ]]; then
+  if [[ "$DRY_RUN" -ne "1" ]]; then
+    if graphify install --platform antigravity; then
+      cecho "green" "[antigravity] graphify skill registered."
+    else
+      cecho "red" "Failed to register graphify skill for Antigravity."
+    fi
+  else
+    cecho "yellow" "DRY-RUN: graphify install --platform antigravity"
+  fi
+fi
+
 # Register the OpenCode skill and command
 if command -v opencode >/dev/null 2>&1; then
   if [[ "$DRY_RUN" -ne "1" ]]; then
