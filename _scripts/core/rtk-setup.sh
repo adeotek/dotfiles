@@ -85,4 +85,15 @@ else
   cecho "yellow" "hermes is not installed. Skipping rtk hermes setup."
 fi
 
+if command -v agy &> /dev/null || [[ -d "$HOME/.gemini/antigravity" ]] || [[ -d "$HOME/.gemini/antigravity-cli" ]]; then
+  cecho "yellow" "Setting up rtk for antigravity..."
+  if [[ "$DRY_RUN" -ne "1" ]]; then
+    rtk init -g --agent antigravity
+  else
+    cecho "yellow" "DRY-RUN: rtk init -g --agent antigravity"
+  fi
+else
+  cecho "yellow" "antigravity is not installed. Skipping rtk antigravity setup."
+fi
+
 cecho "green" "rtk setup completed successfully."

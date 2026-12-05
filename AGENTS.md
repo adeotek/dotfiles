@@ -56,6 +56,12 @@ Not stowed — deployed imperatively by their respective setup scripts. Files ar
 - `CLAUDE.md` — seeded only if not yet present
 - Also installs plugins (`claude-plugins-official`, `adeotek-plugins`) and LSP servers
 
+**`antigravity-cli/`** — deployed by `antigravity-cli-setup.sh` into `~/.gemini/`:
+- `settings-part.json` — partial settings merged into `~/.gemini/antigravity-cli/settings.json` with `jq -s '.[0] * .[1]'`
+- `statusline.sh` — ANSI status-line script deployed to `~/.gemini/antigravity-cli/statusline.sh` (seeded only if missing)
+- `AGENTS.md` — global instructions deployed to `~/.gemini/config/AGENTS.md` (seeded only if missing)
+- Also installs configured `ANTIGRAVITY_CLI_PLUGINS` (when non-empty) and LSP servers
+
 **`opencode/`** — deployed by `opencode-setup.sh` into `~/.config/opencode/`:
 - `opencode.jsonc` → global config with model, plugins, server, primary-agent defs (`build`, `plan`); on re-run with the override prompt, the template is **merged** into the existing live config (see `opencode/merge-opencode-config.py`) — never a plain overwrite, so local plugins/credentials survive
 - `opencode-mem.jsonc` → config for the `opencode-mem` plugin (auto-capture provider, web UI, profile/retention). On override it is merged with `--live-wins`, so live values such as `webServerHost`/`webServerAuth*` are preserved and the template only fills in missing keys

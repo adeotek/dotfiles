@@ -146,6 +146,7 @@ The following packages can be installed individually or in groups:
 - **tmux** - Terminal multiplexer configuration
 - **tools** - Custom scripts and tools bundle
 - **claude-code** - Claude AI coding assistant
+- **antigravity-cli** - Google Antigravity CLI (`agy`) coding assistant
 - **opencode** - OpenCode configuration
 - **pi** - PI coding agent (minimal, extensible terminal coding harness)
 - **headroom** - LLM context compression proxy (systemd service, supports OpenAI, Anthropic, OpenRouter, OpenCode Zen, Google Gemini, GitHub Copilot)
@@ -214,6 +215,7 @@ dotfiles/
 │       ├── config.zsh          # ZSH config (antidote plugins)
 │       └── zsh_plugins.txt     # Antidote plugin list
 ├── claude-code/                # Claude Code configuration
+├── antigravity-cli/            # Antigravity CLI (agy) configuration
 ├── headroom/                   # Headroom LLM compression proxy (service + model config)
 ├── hermes/                     # Hermes Agent AI coding assistant (config template)
 ├── herdr/                      # Herdr agent configuration
