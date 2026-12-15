@@ -55,6 +55,7 @@ fi
 if has moca; then
   section "moca"
   run moca moca update
+  run moca moca update skills
 fi
 
 if has paseo; then

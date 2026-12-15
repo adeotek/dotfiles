@@ -15,7 +15,7 @@
   // The effort a fresh session starts at: off|minimal|low|medium|high|xhigh|max,
   // clamped to the model's own levels (glm-5.3-flash offers only low|high|max,
   // so medium lands on low). `--effort` overrides it for one run.
-  "modelEffort": "high",
+  "modelEffort": "max",
   // `/hard` escalates to this one (plan execution does not switch models).
   "modelHard": "opencode-go/glm-5.3",
   // …at this effort. Clamped like modelEffort.
@@ -40,11 +40,21 @@
     "auto": { "classifier": true, "model": "opencode-go/deepseek-v4.1-flash" }
   },
 
+  // Code mode (docs/specs/codemode.md): "on" declares an exclusive `codemode`
+  // tool (plus `web`) and demotes every other builtin to script-only; "off" is
+  // the ordinary surface. Absent means "off". User config only — a project's
+  // `.moca/config.jsonc` may not set it, and changing it needs a new process.
+  // EXPERIMENTAL (v0.9.0). Measured 0.74 tokens per solved task on a 97-file change and 1.25 on a
+  // small read-only task: enable it for bulk work, not as a default.
+  // "codemode": { "mode": "on" },      // "off" | "on"
+
   // ---------------------------------------------------------------------------
   // Shell (SPECS §10). `allow` is the first-word allowlist for the `shell` tool.
   // ---------------------------------------------------------------------------
-  // Absent = the built-in list (go, git, make, npm, docker, …). Setting it
-  // REPLACES that list, so copy the default first if you extend it.
+  // Absent = the built-in list for this OS: (go, git, make, npm, docker, …) on
+  // Linux/macOS, the PowerShell cmdlets (Get-ChildItem, Get-Content, …) on
+  // Windows. Setting it REPLACES that list, so copy the default first if you
+  // extend it.
   // "shell": { "allow": ["go", "git", "make", "npm", "docker"] },
 
   // ---------------------------------------------------------------------------
@@ -79,7 +89,10 @@
     "reserveTokens": 16384, // headroom kept for the reply
     "keepRecentTokens": 20000, // recent turns a compaction never rewrites
     "maxSteps": 250, // tool-call steps before the run is wrapped up
-    "progressNudgeAt": 12 // tool batches with no file change before one "start acting" nudge; 0 disables
+    "progressNudgeAt": 12, // tool batches with no file change before one "start acting" nudge; 0 disables
+    "compactAtPercent": 75, // operating trigger as % of the effective window; 0 = reserve trigger
+    "maxWindowTokens": 0, // working-window cap; 0 = the model's advertised window (no cap)
+    "summaryModel": "" // optional provider/model for compaction summaries; empty = model
   },
 
   // ---------------------------------------------------------------------------
@@ -111,6 +124,13 @@
     //                                "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 } } }
     // },
     // "ollama": { "baseUrl": "http://localhost:11434" }   // local provider; models are discovered
+    // "ollama": {
+    //   "baseUrl": "http://localhost:11434",
+    //   "defaultContextWindow": 131072,
+    //   "models": {
+    //     "qwen4:35b-a3b": { "contextWindow": 131072, "temperature": 0.6 }
+    //   }
+    // }
   // },
 
   // Pre-edit snapshots under the data dir; how long they are kept.
