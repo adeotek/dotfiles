@@ -2,7 +2,7 @@
 
 <#
 .SYNOPSIS
-    Updates AI tools (claude, opencode, pi, graphify, rtk) and their plugins/extensions.
+    Updates AI tools (claude, agy, opencode, pi, moca, graphify, rtk) and their plugins/extensions.
 
 .DESCRIPTION
     Windows counterpart of ai-tools-update.sh. Each tool is updated only if it is installed.
@@ -237,6 +237,11 @@ if ($MyInvocation.InvocationName -ne '.') {
         }
     }
 
+    if (Has agy) {
+        Section 'agy'
+        Run agy 'update'
+    }
+
     if (Has opencode) {
         Section 'opencode'
         Run opencode 'upgrade'
@@ -251,6 +256,7 @@ if ($MyInvocation.InvocationName -ne '.') {
     if (Has moca) {
         Section 'moca'
         Run moca 'update'
+        Run moca 'update', 'skills'
     }
 
     if (Has graphify) {
