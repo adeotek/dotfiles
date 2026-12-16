@@ -128,7 +128,7 @@
     //   "baseUrl": "http://localhost:11434",
     //   "defaultContextWindow": 131072,
     //   "models": {
-    //     "qwen4:35b-a3b": { "contextWindow": 131072, "temperature": 0.6 }
+    //     "qwen4:35b-a3b": { "contextWindow": 131072, "temperature": 0.6, "maxOutputTokens": 16384 }
     //   }
     // }
   // },
