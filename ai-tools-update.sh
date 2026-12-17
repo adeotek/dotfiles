@@ -21,6 +21,10 @@ run() {
 
 has() { command -v "$1" >/dev/null 2>&1; }
 
+has_antigravity() {
+  has agy || [[ -d "$HOME/.gemini/antigravity" ]] || [[ -d "$HOME/.gemini/antigravity-cli" ]]
+}
+
 section() { echo; echo "==> $1"; }
 
 if has claude; then
@@ -85,6 +89,22 @@ if has graphify; then
   else
     echo "  uv not found — skipping package upgrade"
   fi
+  # Re-register the graphify skill for every installed agent (moca has no integration)
+  if has claude; then
+    run graphify graphify install --platform claude
+  fi
+  if has_antigravity; then
+    run graphify graphify install --platform antigravity
+  fi
+  if has opencode; then
+    run graphify graphify install --platform opencode
+  fi
+  if has pi; then
+    run graphify graphify install --platform pi
+  fi
+  if has hermes; then
+    run graphify graphify install --platform hermes
+  fi
 fi
 
 if has rtk; then
@@ -93,6 +113,22 @@ if has rtk; then
     run rtk brew upgrade rtk
   else
     echo "  brew not found — skipping"
+  fi
+  # Re-apply the rtk hooks/plugins for every installed agent (moca has no integration)
+  if has claude; then
+    run rtk rtk init -g --auto-patch
+  fi
+  if has_antigravity; then
+    run rtk rtk init -g --agent antigravity
+  fi
+  if has opencode; then
+    run rtk rtk init -g --opencode
+  fi
+  if has pi; then
+    run rtk rtk init -g --agent pi
+  fi
+  if has hermes; then
+    run rtk rtk init --agent hermes
   fi
 fi
 

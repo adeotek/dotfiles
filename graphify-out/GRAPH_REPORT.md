@@ -1,17 +1,17 @@
-# Graph Report - .dotfiles  (2026-12-05)
+# Graph Report - .dotfiles  (2026-12-17)
 
 ## Corpus Check
-- 215 files · ~103,486 words
+- 215 files · ~103,861 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 44 file(s) not represented in the graph (top: (none) 8, .toml 8, .service 6)
 
 ## Summary
-- 2163 nodes · 2727 edges · 216 communities (168 shown, 48 thin omitted)
+- 2165 nodes · 2732 edges · 218 communities (170 shown, 48 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 183 edges (avg confidence: 0.59)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `79b7403e`
+- Built from commit: `b499cdf8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -210,6 +210,8 @@
 - statusLine
 - statusline.sh
 - mapped_shell_names
+- wsl-setup-fedora-dev.sh
+- plugins
 
 ## God Nodes (most connected - your core abstractions)
 1. `hotkeys` - 100 edges
@@ -253,7 +255,7 @@
 - **Claude Code Statusline Variants** — claude_code_user_config_statusline_command, claude_code_user_config_statusline_command_win, claude_code_user_config_statusline_slim [INFERRED 0.95]
 - **Windows Network & Firewall Tools** — win_tools_tools_add_winfirewallrule, win_tools_tools_get_winfirewallrulebyport, win_tools_run_port_listen, win_tools_run_port_probe [INFERRED 0.95]
 
-## Communities (216 total, 48 thin omitted)
+## Communities (218 total, 48 thin omitted)
 
 ### Community 0 - "git-authors-cleanup.sh"
 Cohesion: 0.12
@@ -276,8 +278,8 @@ Cohesion: 0.17
 Nodes (17): settings-part.json (Claude Code Settings), fmt_ctx_size(), fmt_pct(), fmt_reset_time(), get_mtime(), pct_color(), statusline-command.sh script, cents_to_dollars() (+9 more)
 
 ### Community 5 - "_options.sh"
-Cohesion: 0.08
-Nodes (26): Task Tier Hierarchy (Minimal/Console/Desktop), WSL2 Environment Support, setup.sh (Interactive Setup), unattended_setup.sh (Unattended Setup), update.sh (System Update), ALL_CONSOLE_TASKS, ALL_DESKTOP_TASKS, ALL_TASKS (+18 more)
+Cohesion: 0.11
+Nodes (18): Task Tier Hierarchy (Minimal/Console/Desktop), setup.sh (Interactive Setup), unattended_setup.sh (Unattended Setup), update.sh (System Update), ALL_CONSOLE_TASKS, ALL_DESKTOP_TASKS, ALL_TASKS, CONSOLE_EXTRA_TASKS (+10 more)
 
 ### Community 6 - "merge-opencode-config.py"
 Cohesion: 0.13
@@ -392,8 +394,8 @@ Cohesion: 0.04
 Nodes (48): streaming, display, background_process_notifications, bell_on_complete, busy_input_mode, cleanup_progress, compact, copy_shortcut (+40 more)
 
 ### Community 68 - "ai-tools-update.sh"
-Cohesion: 0.70
-Nodes (4): has(), run(), section(), ai-tools-update.sh script
+Cohesion: 0.67
+Nodes (5): has(), has_antigravity(), run(), section(), ai-tools-update.sh script
 
 ### Community 69 - "herdr-setup.sh"
 Cohesion: 0.50
@@ -412,8 +414,8 @@ Cohesion: 0.04
 Nodes (48): streaming, display, background_process_notifications, bell_on_complete, busy_input_mode, cleanup_progress, compact, copy_shortcut (+40 more)
 
 ### Community 73 - "Run-AIToolsUpdate.ps1"
-Cohesion: 0.33
-Nodes (5): Get-LatestRtkRelease(), Get-RtkExePath(), Get-RtkVersion(), Invoke-RtkFromSourceUpdate(), Test-RtkRunning()
+Cohesion: 0.31
+Nodes (7): Get-LatestRtkRelease(), Get-RtkExePath(), Get-RtkVersion(), Has(), HasAntigravity(), Invoke-RtkFromSourceUpdate(), Test-RtkRunning()
 
 ### Community 74 - "github-cli-install.sh"
 Cohesion: 0.50
@@ -468,8 +470,8 @@ Cohesion: 0.14
 Nodes (14): palette, bg, blue, dfg, fg, green, lavender, orange (+6 more)
 
 ### Community 88 - "hermes/config.yaml"
-Cohesion: 0.09
-Nodes (22): Foca profile Hermes config (config.yaml), Foca persona SOUL.md (foca profile), Mo persona SOUL.md (Hermes default profile), command_allowlist, context, engine, cron, wrap_response (+14 more)
+Cohesion: 0.10
+Nodes (19): Foca profile Hermes config (config.yaml), Foca persona SOUL.md (foca profile), Mo persona SOUL.md (Hermes default profile), command_allowlist, context, engine, cron, wrap_response (+11 more)
 
 ### Community 89 - "foca/config.yaml"
 Cohesion: 0.08
@@ -927,25 +929,33 @@ Nodes (5): $schema, statusLine, command, enabled, type
 Cohesion: 0.83
 Nodes (3): fmt_ctx_size(), pct_color(), statusline.sh script
 
+### Community 216 - "wsl-setup-fedora-dev.sh"
+Cohesion: 0.33
+Nodes (8): WSL2 Environment Support, DOTFILES_PACKAGES, echo_error(), echo_warning(), wsl-setup-fedora-dev.sh script, stage_status(), usage(), _vscode_candidates
+
+### Community 217 - "plugins"
+Cohesion: 0.67
+Nodes (3): plugins, disabled, enabled
+
 ## Knowledge Gaps
 - **62 isolated node(s):** `MINIMAL_TASKS`, `CONSOLE_ONLY_TASKS`, `CONSOLE_TASKS`, `CONSOLE_EXTRA_TASKS`, `ALL_CONSOLE_TASKS` (+57 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1453 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1452 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **48 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `auxiliary` connect `auxiliary` to `compression`, `curator`, `kanban_decomposer`, `mcp`, `monitor`, `profile_describer`, `skills_hub`, `title_generation`, `triage_specifier`, `tts_audio_tags`, `foca/config.yaml`, `approval`, `vision`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **What connects `MINIMAL_TASKS`, `CONSOLE_ONLY_TASKS`, `CONSOLE_TASKS` to the rest of the system?**
   _62 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `git-authors-cleanup.sh` be split into smaller, more focused modules?**
   _Cohesion score 0.1191919191919192 - nodes in this community are weakly interconnected._
-- **Why does `tts` connect `tts` to `hermes/config.yaml`?**
-  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+- **Why does `display` connect `git-install.sh` to `foca/config.yaml`?**
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Should `homebrew-install.sh` be split into smaller, more focused modules?**
   _Cohesion score 0.07575757575757576 - nodes in this community are weakly interconnected._
-- **Why does `auxiliary` connect `auxiliary` to `compression`, `curator`, `kanban_decomposer`, `mcp`, `monitor`, `profile_describer`, `skills_hub`, `title_generation`, `triage_specifier`, `tts_audio_tags`, `hermes/config.yaml`, `approval`, `vision`?**
-  _High betweenness centrality (0.011) - this node is a cross-community bridge._
+- **Why does `agent` connect `agent` to `foca/config.yaml`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `Dotfiles README` be split into smaller, more focused modules?**
   _Cohesion score 0.08923076923076922 - nodes in this community are weakly interconnected._
