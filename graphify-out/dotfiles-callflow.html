@@ -60,7 +60,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
 <div class="container">
 
 <h1>.dotfiles — Complete Call Flow &amp; Architecture Documentation</h1>
-<p class="subtitle">Generated from graphify knowledge graph: 2163 nodes, 2727 edges, 216 communities. Commit: 79b7403</p>
+<p class="subtitle">Generated from graphify knowledge graph: 2165 nodes, 2732 edges, 218 communities. Commit: b499cdf</p>
 
 <div class="nav">
     <a href="#overview">Architecture Overview</a>
@@ -96,7 +96,7 @@ flowchart LR
     class ANALYSIS_CLUSTERING_C79796DA module;
     CLI_SKILLS_9964CBB8("CLI &amp; Skill Installers<br/><small>476 nodes</small>")
     class CLI_SKILLS_9964CBB8 module;
-    INGEST_CACHE_UPDATE_FF457338("Ingestion &amp; Updates<br/><small>215 nodes</small>")
+    INGEST_CACHE_UPDATE_FF457338("Ingestion &amp; Updates<br/><small>207 nodes</small>")
     class INGEST_CACHE_UPDATE_FF457338 module;
     SERVE_API_35EC8E86("Serving API<br/><small>144 nodes</small>")
     class SERVE_API_35EC8E86 module;
@@ -116,20 +116,20 @@ flowchart LR
     class TABBY_CONFIGYAML_CONFIG_9AE7695F module;
     HERMES_FOCA_CONFIGYAML_567DBB48("Hermes Foca Configyaml<br/><small>26 nodes</small>")
     class HERMES_FOCA_CONFIGYAML_567DBB48 module;
-    OTHER_D0941E68("Other<br/><small>836 nodes</small>")
+    OTHER_D0941E68("Other<br/><small>846 nodes</small>")
     class OTHER_D0941E68 module;
     HERMES_FOCA_CONFIGYAML_567DBB48 -->|contains x23| OTHER_D0941E68
     OTHER_D0941E68 -->|contains x7| INGEST_CACHE_UPDATE_FF457338
-    INGEST_CACHE_UPDATE_FF457338 -->|references x5| CLI_SKILLS_9964CBB8
+    INGEST_CACHE_UPDATE_FF457338 -->|references x4| CLI_SKILLS_9964CBB8
     OTHER_D0941E68 -->|contains x3| SERVE_API_35EC8E86
+    OTHER_D0941E68 -->|references x2| CLI_SKILLS_9964CBB8
+    CLI_SKILLS_9964CBB8 -->|implements x2| OTHER_D0941E68
     INGEST_CACHE_UPDATE_FF457338 -->|contains x2| OTHER_D0941E68
     OTHER_D0941E68 -->|contains x2| EXTRACT_PIPELINE_5F350230
     HERMES_FOCA_CONFIGYAML_567DBB48 -->|contains x2| INGEST_CACHE_UPDATE_FF457338
     HERMES_FOCA_CONFIGYAML_567DBB48 -->|contains x2| EXTRACT_PIPELINE_5F350230
     HERMES_FOCA_CONFIGYAML_567DBB48 -->|contains x2| SERVE_API_35EC8E86
     ANALYSIS_CLUSTERING_C79796DA -->|references| CLI_SKILLS_9964CBB8
-    CLI_SKILLS_9964CBB8 -->|implements| INGEST_CACHE_UPDATE_FF457338
-    TABBY_CONFIGYAML_CONFIG_9AE7695F -->|contains| SERVE_API_35EC8E86
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -146,7 +146,7 @@ flowchart LR
     <h4>Architecture Layers</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>Layer</th><th>Nodes</th><th>Communities</th></tr>
-      <tr><td>Extraction Pipeline</td><td>87</td><td><code>80, 82, 54</code></td></tr><tr><td>Graph Build</td><td>95</td><td><code>6, 7, 9, 63, 201, 213</code></td></tr><tr><td>Analysis &amp; Clustering</td><td>10</td><td><code>12</code></td></tr><tr><td>CLI &amp; Skill Installers</td><td>476</td><td><code>0, 18, 66, 1, 28, 2, 10, 4, 77, 8, 3, 11, 13, 64, 179, 180, 181, 182, 185, 186, 188, 35, 62, 166, 191, 199, 21, 19, 194, 208, 65, 69, 165, 171, 197, 26, 25, 200, 204, 205, 32, 33, 57, 50</code></td></tr><tr><td>Ingestion &amp; Updates</td><td>215</td><td><code>78, 27, 86, 5, 101, 99, 123, 126, 138, 150, 68, 81, 29, 176, 41, 44, 61</code></td></tr><tr><td>Serving API</td><td>144</td><td><code>17, 96, 97, 122, 152, 211</code></td></tr><tr><td>Security &amp; Global Graph</td><td>26</td><td><code>100, 102</code></td></tr><tr><td>Tests &amp; Fixtures</td><td>36</td><td><code>36, 23</code></td></tr><tr><td>Hermes Configyaml Resume</td><td>48</td><td><code>67</code></td></tr><tr><td>Hermes Profiles Foca</td><td>48</td><td><code>72</code></td></tr><tr><td>Hermes Configyaml Timeout</td><td>41</td><td><code>83</code></td></tr><tr><td>Hermes Foca Profiles</td><td>41</td><td><code>84</code></td></tr><tr><td>Tabby Configyaml Config</td><td>34</td><td><code>85</code></td></tr><tr><td>Hermes Foca Configyaml</td><td>26</td><td><code>89</code></td></tr><tr><td>Other</td><td>836</td><td><code>88, 90, 91, 92, 93, 94, 95, 87, 98, 103, 104, 105, 106, 107, 108, 109, 110, 111, 177, 34, 113, 114, 115, 116, 117, 118, 174, 178, 183, 184, 73, 119, 120, 121, 14, 15, 187, 189, 124, 127, 139, 151, 16, 209, 125, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 190, 192, 20, 212, 22, 153, 154, 155, 156, 157, 158, 159, 160, 193, 195, 24, 112, 161, 162, 163, 164, 167, 168, 169, 170, 172, 173, 196, 198, 214, 70, 71, 74, 75, 79, 30, 31, 37, 38, 175, 202, 203, 206, 207, 215, 39, 40, 42, 43, 45, 46, 210, 47, 48, 49, 51, 52, 53, 55, 56, 58, 59, 60, 76</code></td></tr>
+      <tr><td>Extraction Pipeline</td><td>87</td><td><code>80, 82, 54</code></td></tr><tr><td>Graph Build</td><td>95</td><td><code>6, 7, 9, 63, 201, 213</code></td></tr><tr><td>Analysis &amp; Clustering</td><td>10</td><td><code>12</code></td></tr><tr><td>CLI &amp; Skill Installers</td><td>476</td><td><code>0, 18, 66, 1, 28, 2, 10, 4, 77, 8, 3, 11, 13, 64, 179, 180, 181, 182, 185, 186, 188, 35, 62, 166, 191, 199, 21, 19, 194, 208, 65, 69, 165, 171, 197, 26, 25, 200, 204, 205, 32, 33, 57, 50</code></td></tr><tr><td>Ingestion &amp; Updates</td><td>207</td><td><code>78, 27, 86, 5, 101, 99, 123, 126, 138, 150, 68, 81, 29, 176, 41, 44, 61</code></td></tr><tr><td>Serving API</td><td>144</td><td><code>17, 96, 97, 122, 152, 211</code></td></tr><tr><td>Security &amp; Global Graph</td><td>26</td><td><code>100, 102</code></td></tr><tr><td>Tests &amp; Fixtures</td><td>36</td><td><code>36, 23</code></td></tr><tr><td>Hermes Configyaml Resume</td><td>48</td><td><code>67</code></td></tr><tr><td>Hermes Profiles Foca</td><td>48</td><td><code>72</code></td></tr><tr><td>Hermes Configyaml Timeout</td><td>41</td><td><code>83</code></td></tr><tr><td>Hermes Foca Profiles</td><td>41</td><td><code>84</code></td></tr><tr><td>Tabby Configyaml Config</td><td>34</td><td><code>85</code></td></tr><tr><td>Hermes Foca Configyaml</td><td>26</td><td><code>89</code></td></tr><tr><td>Other</td><td>846</td><td><code>90, 91, 88, 92, 93, 94, 95, 87, 98, 103, 104, 105, 106, 107, 108, 109, 110, 111, 177, 34, 73, 113, 114, 115, 116, 117, 118, 174, 178, 183, 184, 216, 119, 120, 121, 14, 15, 187, 189, 124, 127, 139, 151, 16, 209, 125, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 190, 192, 20, 212, 22, 153, 154, 155, 156, 157, 158, 159, 160, 193, 195, 24, 112, 161, 162, 163, 164, 167, 168, 169, 170, 172, 173, 196, 198, 214, 70, 71, 74, 75, 79, 217, 30, 31, 37, 38, 175, 202, 203, 206, 207, 215, 39, 40, 42, 43, 45, 46, 210, 47, 48, 49, 51, 52, 53, 55, 56, 58, 59, 60, 76</code></td></tr>
     </table>
   </div>
   <div class="card">
@@ -158,7 +158,7 @@ flowchart LR
   <div class="card">
     <h4>Graph Report Highlights</h4>
     <ul>
-      <li>2163 nodes · 2727 edges · 216 communities (168 shown, 48 thin omitted)</li>
+      <li>2165 nodes · 2732 edges · 218 communities (170 shown, 48 thin omitted)</li>
       <li>Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 183 edges (avg confidence: 0.59)</li>
       <li>Token cost: 0 input · 0 output</li>
       <li>1. `hotkeys` - 100 edges</li>
@@ -1378,12 +1378,12 @@ flowchart LR
 
 <!-- ====== 6. Ingestion & Updates ====== -->
 <h2 id="ingest-cache-update">6. Ingestion &amp; Updates</h2>
-<p>Ingestion &amp; Updates groups implementation around posh, hermes, tools, config, mostly in .config/oh-my-posh/gbs-text.omp.yaml, tools/.tools/cache-clean.sh, .config/oh-my-posh/gbs.omp.yaml. This section covers 215 nodes and 346 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Ingestion &amp; Updates groups implementation around posh, hermes, tools, config, mostly in .config/oh-my-posh/gbs-text.omp.yaml, tools/.tools/cache-clean.sh, .config/oh-my-posh/gbs.omp.yaml. This section covers 207 nodes and 337 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Ingestion &amp; Updates (215 nodes, 346 edges)
+    %% Section: Ingestion &amp; Updates (207 nodes, 337 edges)
     tools_tools_cache_clean_sh_entry_739f6806("cache-clean.sh script<br/><small>tools/.tools/cache-clean.sh</small>")
     tools_tools_cache_clean_step_node_ca182165("step_node()<br/><small>tools/.tools/cache-clean.sh</small>")
     tools_tools_cache_clean_step_system_817eccce("step_system()<br/><small>tools/.tools/cache-clean.sh</small>")
@@ -1426,7 +1426,7 @@ flowchart LR
     tools_tools_cache_clean_step_brew_4c841c9a -->|calls| tools_tools_cache_clean_have_b4e101b0
     tools_tools_cache_clean_step_brew_4c841c9a -->|calls| tools_tools_cache_clean_vlog_49fa4dd0
     tools_tools_cache_clean_step_brew_4c841c9a -->|calls| tools_tools_cache_clean_measure_3673c0d6
-    %% Omitted for readability: 197 nodes, 9 edges
+    %% Omitted for readability: 189 nodes, 9 edges
     class tools_tools_cache_clean_sh_entry_739f6806 function;
     class tools_tools_cache_clean_step_node_ca182165 function;
     class tools_tools_cache_clean_step_system_817eccce function;
@@ -1719,13 +1719,13 @@ flowchart LR
 <tr><td><code>profiles/foca/config.yaml</code></td><td>30 nodes</td></tr>
 <tr><td><code>hermes/config.yaml</code></td><td>26 nodes</td></tr>
 <tr><td><code>_scripts/core/_options.sh</code></td><td>16 nodes</td></tr>
-<tr><td><code>_scripts/wsl-setup-fedora-dev.sh</code></td><td>8 nodes</td></tr>
-<tr><td><code>ai-tools-update.sh</code></td><td>5 nodes</td></tr>
+<tr><td><code>ai-tools-update.sh</code></td><td>6 nodes</td></tr>
+<tr><td><code>.hermes/scripts/hermes-update-daily.sh</code></td><td>3 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: calls x148, contains x131, defines x61, references x3. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x146, contains x130, defines x56, references x3. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -4747,18 +4747,18 @@ flowchart LR
 
 <!-- ====== 16. Other ====== -->
 <h2 id="other">16. Other</h2>
-<p>Other groups implementation around hermes, configyaml, foca, profiles, mostly in hermes/config.yaml, profiles/foca/config.yaml, .config/oh-my-posh/gbs.omp.yaml. This section covers 836 nodes and 775 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Other groups implementation around hermes, configyaml, foca, profiles, mostly in hermes/config.yaml, profiles/foca/config.yaml, .config/oh-my-posh/gbs.omp.yaml. This section covers 846 nodes and 789 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Other (836 nodes, 775 edges)
-    subgraph other_setup_sh_bc2a115c["setup.sh"]
-        setup_sh_entry_6a444dbb("setup.sh script<br/><small>setup.sh</small>")
-        setup_select_packages_grid_0f0f5919("select_packages_grid()<br/><small>setup.sh</small>")
-        setup_render_grid_8598b488("_render_grid()<br/><small>setup.sh</small>")
-        setup_render_menu_eb4832f7("_render_menu()<br/><small>setup.sh</small>")
-        setup_show_usage_1ff50c14("show_usage()<br/><small>setup.sh</small>")
+    %% Section: Other (846 nodes, 789 edges)
+    subgraph other_scripts_wsl_setup_fedora_dev_sh_d2340b4f["_scripts/wsl-setup-fedora-dev.sh"]
+        scripts_wsl_setup_fedora_dev_sh_entry_7dbb36da("wsl-setup-fedora-dev.sh script<br/><small>_scripts/wsl-setup-fedora-dev.sh</small>")
+        scripts_wsl_setup_fedora_dev_stage_status_cb4b6d7d("stage_status()<br/><small>_scripts/wsl-setup-fedora-dev.sh</small>")
+        scripts_wsl_setup_fedora_dev_echo_warning_ecf0fa58("echo_warning()<br/><small>_scripts/wsl-setup-fedora-dev.sh</small>")
+        scripts_wsl_setup_fedora_dev_echo_error_8f7b3da0("echo_error()<br/><small>_scripts/wsl-setup-fedora-dev.sh</small>")
+        scripts_wsl_setup_fedora_dev_usage_9ec65e77("usage()<br/><small>_scripts/wsl-setup-fedora-dev.sh</small>")
     end
     subgraph other_win_tools_tools_Run_LocalWinEnvSetup_ps1_ab0b5d4f["win-tools/.tools/Run-LocalWinEnvSetup.ps1"]
         win_tools_tools_run_localwinenvsetup_createalias_2e28bbae("CreateAlias()<br/><small>win-tools/.tools/Run-LocalWinEnvSetup.ps1</small>")
@@ -4771,32 +4771,32 @@ flowchart LR
         antigravity_cli_user_config_statusline_pct_color_799663bf("pct_color()<br/><small>antigravity-cli/user-config/statusline.sh</small>")
         antigravity_cli_user_config_statusline_fmt_ctx_s_9bbdc7d7("fmt_ctx_size()<br/><small>antigravity-cli/user-config/statusline.sh</small>")
     end
-    subgraph other_win_tools_tools_Run_AIToolsUpdate_ps1_e9e3ff11["win-tools/.tools/Run-AIToolsUpdate.ps1"]
-        win_tools_tools_run_aitoolsupdate_invoke_rtkfrom_9a76bc83("Invoke-RtkFromSourceUpdate()<br/><small>win-tools/.tools/Run-AIToolsUpdate.ps1</small>")
-        win_tools_tools_run_aitoolsupdate_get_rtkexepath_ef46a180("Get-RtkExePath()<br/><small>win-tools/.tools/Run-AIToolsUpdate.ps1</small>")
-        win_tools_tools_run_aitoolsupdate_test_rtkrunnin_8462ffee("Test-RtkRunning()<br/><small>win-tools/.tools/Run-AIToolsUpdate.ps1</small>")
+    subgraph other_setup_sh_bc2a115c["setup.sh"]
+        setup_sh_entry_6a444dbb("setup.sh script<br/><small>setup.sh</small>")
+        setup_select_packages_grid_0f0f5919("select_packages_grid()<br/><small>setup.sh</small>")
+        setup_render_grid_8598b488("_render_grid()<br/><small>setup.sh</small>")
     end
     nvim_config_nvim_init_3e625a8d("init.lua")
-    nvim_config_nvim_lua_plugins_alpha_b15f93cb("alpha.lua")
     nvim_config_nvim_lua_plugins_lsp_220be175("lsp.lua")
+    win_tools_tools_run_aitoolsupdate_invoke_rtkfrom_9a76bc83("Invoke-RtkFromSourceUpdate()<br/><small>win-tools/.tools/Run-AIToolsUpdate.ps1</small>")
     win_tools_tools_run_localwinenvsetup_createalias_2e28bbae -->|calls| win_tools_tools_run_localwinenvsetup_write_color_01ae34c5
     win_tools_tools_run_localwinenvsetup_exitwithmes_69ad2c63 -->|calls| win_tools_tools_run_localwinenvsetup_write_color_01ae34c5
     win_tools_tools_run_localwinenvsetup_readconfigf_dd3cf659 -->|calls| win_tools_tools_run_localwinenvsetup_exitwithmes_69ad2c63
     win_tools_tools_run_localwinenvsetup_readconfigf_dd3cf659 -->|calls| win_tools_tools_run_localwinenvsetup_write_color_01ae34c5
     antigravity_cli_user_config_statusline_sh_entry_7fbdb62d -->|calls| antigravity_cli_user_config_statusline_pct_color_799663bf
     antigravity_cli_user_config_statusline_sh_entry_7fbdb62d -->|calls| antigravity_cli_user_config_statusline_fmt_ctx_s_9bbdc7d7
+    scripts_wsl_setup_fedora_dev_sh_entry_7dbb36da -->|calls| scripts_wsl_setup_fedora_dev_stage_status_cb4b6d7d
+    scripts_wsl_setup_fedora_dev_sh_entry_7dbb36da -->|calls| scripts_wsl_setup_fedora_dev_echo_warning_ecf0fa58
+    scripts_wsl_setup_fedora_dev_sh_entry_7dbb36da -->|calls| scripts_wsl_setup_fedora_dev_echo_error_8f7b3da0
+    scripts_wsl_setup_fedora_dev_sh_entry_7dbb36da -->|calls| scripts_wsl_setup_fedora_dev_usage_9ec65e77
     setup_select_packages_grid_0f0f5919 -->|calls| setup_render_grid_8598b488
-    setup_sh_entry_6a444dbb -->|calls| setup_render_menu_eb4832f7
     setup_sh_entry_6a444dbb -->|calls| setup_select_packages_grid_0f0f5919
-    setup_sh_entry_6a444dbb -->|calls| setup_show_usage_1ff50c14
-    win_tools_tools_run_aitoolsupdate_invoke_rtkfrom_9a76bc83 -->|calls| win_tools_tools_run_aitoolsupdate_get_rtkexepath_ef46a180
-    win_tools_tools_run_aitoolsupdate_invoke_rtkfrom_9a76bc83 -->|calls| win_tools_tools_run_aitoolsupdate_test_rtkrunnin_8462ffee
-    %% Omitted for readability: 818 nodes, 0 edges
-    class setup_sh_entry_6a444dbb function;
-    class setup_select_packages_grid_0f0f5919 function;
-    class setup_render_grid_8598b488 function;
-    class setup_render_menu_eb4832f7 function;
-    class setup_show_usage_1ff50c14 function;
+    %% Omitted for readability: 828 nodes, 0 edges
+    class scripts_wsl_setup_fedora_dev_sh_entry_7dbb36da function;
+    class scripts_wsl_setup_fedora_dev_stage_status_cb4b6d7d function;
+    class scripts_wsl_setup_fedora_dev_echo_warning_ecf0fa58 function;
+    class scripts_wsl_setup_fedora_dev_echo_error_8f7b3da0 function;
+    class scripts_wsl_setup_fedora_dev_usage_9ec65e77 function;
     class win_tools_tools_run_localwinenvsetup_createalias_2e28bbae function;
     class win_tools_tools_run_localwinenvsetup_write_color_01ae34c5 function;
     class win_tools_tools_run_localwinenvsetup_exitwithmes_69ad2c63 function;
@@ -4804,12 +4804,12 @@ flowchart LR
     class antigravity_cli_user_config_statusline_sh_entry_7fbdb62d function;
     class antigravity_cli_user_config_statusline_pct_color_799663bf function;
     class antigravity_cli_user_config_statusline_fmt_ctx_s_9bbdc7d7 function;
-    class win_tools_tools_run_aitoolsupdate_invoke_rtkfrom_9a76bc83 function;
-    class win_tools_tools_run_aitoolsupdate_get_rtkexepath_ef46a180 function;
-    class win_tools_tools_run_aitoolsupdate_test_rtkrunnin_8462ffee function;
+    class setup_sh_entry_6a444dbb function;
+    class setup_select_packages_grid_0f0f5919 function;
+    class setup_render_grid_8598b488 function;
     class nvim_config_nvim_init_3e625a8d function;
-    class nvim_config_nvim_lua_plugins_alpha_b15f93cb function;
     class nvim_config_nvim_lua_plugins_lsp_220be175 function;
+    class win_tools_tools_run_aitoolsupdate_invoke_rtkfrom_9a76bc83 function;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -4833,206 +4833,6 @@ flowchart LR
 </tr>
 <tr>
   <td>1</td>
-  <td><code>hermes/config.yaml</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Reads, resolves, or persists project configuration.</td>
-</tr>
-<tr>
-  <td>2</td>
-  <td><code>command_allowlist</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-cmd">Entry</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>command_allowlist node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>3</td>
-  <td><code>context</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>context node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>4</td>
-  <td><code>engine</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>engine node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>5</td>
-  <td><code>cron</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>cron node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>6</td>
-  <td><code>wrap_response</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>wrap_response node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>7</td>
-  <td><code>file_read_max_chars</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>file_read_max_chars node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>8</td>
-  <td><code>goals</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>goals node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>9</td>
-  <td><code>max_turns</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>max_turns node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>10</td>
-  <td><code>hooks_auto_accept</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-hook">UI</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>hooks_auto_accept node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>11</td>
-  <td><code>plugins</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>plugins node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>12</td>
-  <td><code>disabled</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>disabled node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>13</td>
-  <td><code>enabled</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>enabled node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>14</td>
-  <td><code>prefill_messages_file</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>prefill_messages_file node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>15</td>
-  <td><code>privacy</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>privacy node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>16</td>
-  <td><code>redact_pii</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>redact_pii node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>17</td>
-  <td><code>prompt_caching</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Builds structured prompts for model calls.</td>
-</tr>
-<tr>
-  <td>18</td>
-  <td><code>cache_ttl</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Caches analysis results or computes cache keys.</td>
-</tr>
-<tr>
-  <td>19</td>
-  <td><code>timezone</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>timezone node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>20</td>
-  <td><code>toolsets</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>toolsets node in hermes/config.yaml.</td>
-</tr>
-<tr>
-  <td>21</td>
-  <td><code>Foca profile Hermes config (config.yaml)</code><br><small style="color:var(--muted)">profiles/foca/config.yaml</small></td>
-  <td><span class="tag tag-class">Class</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Reads, resolves, or persists project configuration.</td>
-</tr>
-<tr>
-  <td>22</td>
-  <td><code>Foca persona SOUL.md (foca profile)</code><br><small style="color:var(--muted)">profiles/foca/SOUL.md</small></td>
-  <td><span class="tag tag-func">Concept</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Documentation node describing Foca persona SOUL.md (foca profile).</td>
-</tr>
-<tr>
-  <td>23</td>
-  <td><code>Mo persona SOUL.md (Hermes default profile)</code><br><small style="color:var(--muted)">hermes/.hermes/SOUL.md</small></td>
-  <td><span class="tag tag-func">Concept</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Documentation node describing Mo persona SOUL.md (Hermes default profile).</td>
-</tr>
-<tr>
-  <td>24</td>
-  <td><code>Foca - senior software engineer &amp; architect persona</code><br><small style="color:var(--muted)">profiles/foca/SOUL.md</small></td>
-  <td><span class="tag tag-func">Concept</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Design note for Foca - senior software engineer &amp; architect persona.</td>
-</tr>
-<tr>
-  <td>25</td>
-  <td><code>Mo - peer-level assistant &amp; Hermes maintainer persona</code><br><small style="color:var(--muted)">hermes/.hermes/SOUL.md</small></td>
-  <td><span class="tag tag-func">Concept</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Design note for Mo - peer-level assistant &amp; Hermes maintainer persona.</td>
-</tr>
-<tr>
-  <td>26</td>
   <td><code>terminal</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -5040,7 +4840,7 @@ flowchart LR
   <td>terminal node in hermes/config.yaml.</td>
 </tr>
 <tr>
-  <td>27</td>
+  <td>2</td>
   <td><code>auto_source_bashrc</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -5048,7 +4848,7 @@ flowchart LR
   <td>auto_source_bashrc node in hermes/config.yaml.</td>
 </tr>
 <tr>
-  <td>28</td>
+  <td>3</td>
   <td><code>backend</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -5056,7 +4856,7 @@ flowchart LR
   <td>backend node in hermes/config.yaml.</td>
 </tr>
 <tr>
-  <td>29</td>
+  <td>4</td>
   <td><code>container_cpu</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -5064,12 +4864,212 @@ flowchart LR
   <td>container_cpu node in hermes/config.yaml.</td>
 </tr>
 <tr>
-  <td>30</td>
+  <td>5</td>
   <td><code>container_disk</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
   <td>container_disk node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>container_memory</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>container_memory node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>container_persistent</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>container_persistent node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>cwd</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>cwd node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>daytona_image</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>daytona_image node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>docker_extra_args</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>docker_extra_args node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td><code>docker_forward_env</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>docker_forward_env node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td><code>docker_image</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>docker_image node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td><code>docker_mount_cwd_to_workspace</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>docker_mount_cwd_to_workspace node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td><code>docker_run_as_host_user</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>docker_run_as_host_user node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td><code>docker_volumes</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>docker_volumes node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td><code>env_passthrough</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>env_passthrough node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td><code>home_mode</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>home_mode node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td><code>lifetime_seconds</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>lifetime_seconds node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td><code>modal_image</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>modal_image node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td><code>modal_mode</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>modal_mode node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>21</td>
+  <td><code>persistent_shell</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>persistent_shell node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td><code>shell_init_files</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>shell_init_files node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>23</td>
+  <td><code>singularity_image</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>singularity_image node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td><code>timeout</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>timeout node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>25</td>
+  <td><code>vercel_runtime</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>vercel_runtime node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>26</td>
+  <td><code>terminal</code><br><small style="color:var(--muted)">profiles/foca/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>terminal node in profiles/foca/config.yaml.</td>
+</tr>
+<tr>
+  <td>27</td>
+  <td><code>auto_source_bashrc</code><br><small style="color:var(--muted)">profiles/foca/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>auto_source_bashrc node in profiles/foca/config.yaml.</td>
+</tr>
+<tr>
+  <td>28</td>
+  <td><code>backend</code><br><small style="color:var(--muted)">profiles/foca/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>backend node in profiles/foca/config.yaml.</td>
+</tr>
+<tr>
+  <td>29</td>
+  <td><code>container_cpu</code><br><small style="color:var(--muted)">profiles/foca/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>container_cpu node in profiles/foca/config.yaml.</td>
+</tr>
+<tr>
+  <td>30</td>
+  <td><code>container_disk</code><br><small style="color:var(--muted)">profiles/foca/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>container_disk node in profiles/foca/config.yaml.</td>
 </tr>
 </table>
 
@@ -5083,14 +5083,14 @@ flowchart LR
 <tr><td><code>.config/oh-my-posh/gbs.omp.yaml</code></td><td>35 nodes</td></tr>
 <tr><td><code>.config/oh-my-posh/gbs-text.omp.yaml</code></td><td>34 nodes</td></tr>
 <tr><td><code>moca/AGENTS.md</code></td><td>10 nodes</td></tr>
+<tr><td><code>win-tools/.tools/Run-AIToolsUpdate.ps1</code></td><td>10 nodes</td></tr>
 <tr><td><code>csharp-15/references/memory-safety-preview.md</code></td><td>9 nodes</td></tr>
 <tr><td><code>csharp-15/references/unions.md</code></td><td>9 nodes</td></tr>
-<tr><td><code>csharp-15/references/memory-safety-preview.md</code></td><td>9 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x715, imports x16, calls x14, defines x11. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x717, calls x19, defines x17, imports x16. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -5200,17 +5200,17 @@ flowchart LR
   <div class="card">
     <h4>Graph</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>Nodes</td><td>2163</td></tr>
-      <tr><td>Edges</td><td>2727</td></tr>
+      <tr><td>Nodes</td><td>2165</td></tr>
+      <tr><td>Edges</td><td>2732</td></tr>
       <tr><td>Hyperedges</td><td>13</td></tr>
-      <tr><td>Communities</td><td>216</td></tr>
+      <tr><td>Communities</td><td>218</td></tr>
       <tr><td>Documented Sections</td><td>15</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Edge Confidence</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>EXTRACTED</td><td>2544</td></tr>
+      <tr><td>EXTRACTED</td><td>2549</td></tr>
       <tr><td>INFERRED</td><td>183</td></tr>
       <tr><td>AMBIGUOUS</td><td>0</td></tr>
     </table>
@@ -5219,7 +5219,7 @@ flowchart LR
 
 <div style="text-align:center; padding:40px 0; color: var(--muted); font-size:0.9rem;">
   <p>.dotfiles — Architecture Documentation</p>
-  <p>Generated: 2026-12-05 13:14 UTC · graphify callflow-html</p>
+  <p>Generated: 2026-12-17 20:54 UTC · graphify callflow-html</p>
 </div>
 
 </div><!-- .container -->

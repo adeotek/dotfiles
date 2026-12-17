@@ -42,6 +42,12 @@ $script:failed = [System.Collections.Generic.List[string]]::new()
 
 function Has([string]$Name) { [bool](Get-Command $Name -ErrorAction SilentlyContinue) }
 
+function HasAntigravity {
+    return (Has agy) -or
+        (Test-Path -LiteralPath (Join-Path $HOME '.gemini/antigravity')) -or
+        (Test-Path -LiteralPath (Join-Path $HOME '.gemini/antigravity-cli'))
+}
+
 function Section([string]$Name) { Write-Host "`n==> $Name" -ForegroundColor Cyan }
 
 # Run "<exe> <args>", print it, record failures (non-zero exit code)
@@ -263,6 +269,13 @@ if ($MyInvocation.InvocationName -ne '.') {
         Section 'graphify'
         if (Has uv) { Run uv 'tool', 'upgrade', 'graphifyy' }
         else { Write-Host '  uv not found - skipping package upgrade' }
+
+        # Re-register the graphify skill for every installed agent (moca has no integration)
+        if (Has claude) { Run graphify 'install', '--platform', 'claude' }
+        if (HasAntigravity) { Run graphify 'install', '--platform', 'antigravity' }
+        if (Has opencode) { Run graphify 'install', '--platform', 'opencode' }
+        if (Has pi) { Run graphify 'install', '--platform', 'pi' }
+        if (Has hermes) { Run graphify 'install', '--platform', 'hermes' }
     }
 
     if (Has rtk) {
@@ -279,6 +292,13 @@ if ($MyInvocation.InvocationName -ne '.') {
         else {
             Run winget 'upgrade', '-e', '--id', 'rtk-ai.rtk'
         }
+
+        # Re-apply the rtk hooks/plugins for every installed agent (moca has no integration)
+        if (Has claude) { Run rtk 'init', '-g', '--auto-patch' }
+        if (HasAntigravity) { Run rtk 'init', '-g', '--agent', 'antigravity' }
+        if (Has opencode) { Run rtk 'init', '-g', '--opencode' }
+        if (Has pi) { Run rtk 'init', '-g', '--agent', 'pi' }
+        if (Has hermes) { Run rtk 'init', '--agent', 'hermes' }
     }
 
     Write-Host ''
