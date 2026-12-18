@@ -77,7 +77,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
     <a href="#hermes-configyaml-timeout">Hermes Configyaml Timeout</a>
     <a href="#hermes-foca-profiles">Hermes Foca Profiles</a>
     <a href="#tabby-configyaml-config">Tabby Configyaml Config</a>
-    <a href="#hermes-foca-configyaml">Hermes Foca Configyaml</a>
+    <a href="#hermes-configyaml-foca">Hermes Configyaml Foca</a>
     <a href="#other">Other</a>
 </div>
 
@@ -98,7 +98,7 @@ flowchart LR
     class CLI_SKILLS_9964CBB8 module;
     INGEST_CACHE_UPDATE_FF457338("Ingestion &amp; Updates<br/><small>216 nodes</small>")
     class INGEST_CACHE_UPDATE_FF457338 module;
-    SERVE_API_35EC8E86("Serving API<br/><small>144 nodes</small>")
+    SERVE_API_35EC8E86("Serving API<br/><small>145 nodes</small>")
     class SERVE_API_35EC8E86 module;
     SECURITY_GLOBAL_5B9C6A04("Security &amp; Global Graph<br/><small>26 nodes</small>")
     class SECURITY_GLOBAL_5B9C6A04 module;
@@ -123,10 +123,9 @@ flowchart LR
     INGEST_CACHE_UPDATE_FF457338 -->|references x5| CLI_SKILLS_9964CBB8
     OTHER_D0941E68 -->|contains x3| SERVE_API_35EC8E86
     INGEST_CACHE_UPDATE_FF457338 -->|contains x2| OTHER_D0941E68
+    HERMES_CONFIGYAML_FOCA_BAFE04BA -->|contains x2| EXTRACT_PIPELINE_5F350230
     OTHER_D0941E68 -->|contains x2| EXTRACT_PIPELINE_5F350230
-    HERMES_FOCA_CONFIGYAML_567DBB48 -->|contains x2| INGEST_CACHE_UPDATE_FF457338
-    HERMES_FOCA_CONFIGYAML_567DBB48 -->|contains x2| EXTRACT_PIPELINE_5F350230
-    HERMES_FOCA_CONFIGYAML_567DBB48 -->|contains x2| SERVE_API_35EC8E86
+    OTHER_D0941E68 -->|contains x2| SERVE_API_35EC8E86
     ANALYSIS_CLUSTERING_C79796DA -->|references| CLI_SKILLS_9964CBB8
     CLI_SKILLS_9964CBB8 -->|implements| INGEST_CACHE_UPDATE_FF457338
     TABBY_CONFIGYAML_CONFIG_9AE7695F -->|contains| SERVE_API_35EC8E86
@@ -160,7 +159,7 @@ flowchart LR
     <ul>
       <li>2171 nodes · 2751 edges · 220 communities (170 shown, 50 thin omitted)</li>
       <li>Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 183 edges (avg confidence: 0.59)</li>
-      <li>Token cost: 0 input · 0 output</li>
+      <li>Token cost: 11,200 input · 2,600 output</li>
       <li>1. `hotkeys` - 100 edges</li>
       <li>2. `cecho()` - 83 edges</li>
       <li>3. `properties` - 44 edges</li>
@@ -535,9 +534,9 @@ flowchart LR
     end
     subgraph build_graph_External_generated_653891f5["External / generated"]
         json_05d97e6e("json")
+        os_999a3419("os")
         time_714eea0f("time")
         shutil_74870859("shutil")
-        os_999a3419("os")
     end
     subgraph build_graph_pi_merge_pi_config_py_d8844a5a["pi/merge-pi-config.py"]
         pi_merge_pi_config_main_b26365db("main()<br/><small>pi/merge-pi-config.py</small>")
@@ -547,28 +546,28 @@ flowchart LR
     end
     moca_merge_moca_config_key_6b61c474 -->|calls| json_05d97e6e
     moca_merge_moca_config_main_724f2d74 -->|calls| json_05d97e6e
+    moca_merge_moca_config_main_724f2d74 -->|calls| os_999a3419
     moca_merge_moca_config_main_724f2d74 -->|calls| moca_merge_moca_config_strip_jsonc_7bbdf67f
     moca_merge_moca_config_main_724f2d74 -->|calls| moca_merge_moca_config_merge_e6926cd9
     moca_merge_moca_config_main_724f2d74 -->|calls| time_714eea0f
     moca_merge_moca_config_main_724f2d74 -->|calls| shutil_74870859
-    moca_merge_moca_config_main_724f2d74 -->|calls| os_999a3419
-    moca_merge_moca_config_merge_e6926cd9 -->|calls| moca_merge_moca_config_merge_e6926cd9
     moca_merge_moca_config_merge_e6926cd9 -->|calls| moca_merge_moca_config_key_6b61c474
+    moca_merge_moca_config_merge_e6926cd9 -->|calls| moca_merge_moca_config_merge_e6926cd9
     opencode_merge_opencode_config_key_bf672abd -->|calls| json_05d97e6e
     opencode_merge_opencode_config_main_6032949a -->|calls| json_05d97e6e
+    opencode_merge_opencode_config_main_6032949a -->|calls| os_999a3419
     opencode_merge_opencode_config_main_6032949a -->|calls| opencode_merge_opencode_config_strip_jsonc_5ae394d9
     opencode_merge_opencode_config_main_6032949a -->|calls| opencode_merge_opencode_config_merge_4b211ba2
     opencode_merge_opencode_config_main_6032949a -->|calls| time_714eea0f
     opencode_merge_opencode_config_main_6032949a -->|calls| shutil_74870859
-    opencode_merge_opencode_config_main_6032949a -->|calls| os_999a3419
-    opencode_merge_opencode_config_merge_4b211ba2 -->|calls| opencode_merge_opencode_config_merge_4b211ba2
     opencode_merge_opencode_config_merge_4b211ba2 -->|calls| opencode_merge_opencode_config_key_bf672abd
+    opencode_merge_opencode_config_merge_4b211ba2 -->|calls| opencode_merge_opencode_config_merge_4b211ba2
     pi_merge_pi_config_key_857fc3e3 -->|calls| json_05d97e6e
     pi_merge_pi_config_main_b26365db -->|calls| json_05d97e6e
+    pi_merge_pi_config_main_b26365db -->|calls| os_999a3419
     pi_merge_pi_config_main_b26365db -->|calls| pi_merge_pi_config_merge_6d35672f
     pi_merge_pi_config_main_b26365db -->|calls| time_714eea0f
     pi_merge_pi_config_main_b26365db -->|calls| shutil_74870859
-    pi_merge_pi_config_main_b26365db -->|calls| os_999a3419
     %% Omitted for readability: 77 nodes, 14 edges
     class moca_merge_moca_config_main_724f2d74 function;
     class moca_merge_moca_config_085f19b6 module;
@@ -581,9 +580,9 @@ flowchart LR
     class opencode_merge_opencode_config_strip_jsonc_5ae394d9 function;
     class opencode_merge_opencode_config_merge_4b211ba2 function;
     class json_05d97e6e function;
+    class os_999a3419 function;
     class time_714eea0f function;
     class shutil_74870859 function;
-    class os_999a3419 function;
     class pi_merge_pi_config_main_b26365db function;
     class pi_merge_pi_config_025c2dc0 module;
     class pi_merge_pi_config_key_857fc3e3 function;
@@ -1731,16 +1730,17 @@ flowchart LR
 
 <!-- ====== 7. Serving API ====== -->
 <h2 id="serve-api">7. Serving API</h2>
-<p>Serving API groups implementation around tabby, configyaml, config, hermes, mostly in .config/tabby/config.yaml, hermes/config.yaml, profiles/foca/config.yaml. This section covers 144 nodes and 138 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Serving API groups implementation around tabby, configyaml, config, hermes, mostly in .config/tabby/config.yaml, hermes/config.yaml, profiles/foca/config.yaml. This section covers 145 nodes and 139 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Serving API (144 nodes, 138 edges)
+    %% Section: Serving API (145 nodes, 139 edges)
     subgraph serve_api_hermes_config_yaml_e663c8ba["hermes/config.yaml"]
         hermes_config_delegation_c388d66b("delegation<br/><small>hermes/config.yaml</small>")
         hermes_config_auxiliary_approval_d480dd6b("approval<br/><small>hermes/config.yaml</small>")
         hermes_config_openrouter_94254717("openrouter<br/><small>hermes/config.yaml</small>")
+        hermes_config_auxiliary_6dc7d2fe("auxiliary<br/><small>hermes/config.yaml</small>")
         hermes_config_approval_provider_572e45cf("provider<br/><small>hermes/config.yaml</small>")
         hermes_config_approval_model_6bebf9fa("model<br/><small>hermes/config.yaml</small>")
         hermes_config_approval_base_url_e69bad08("base_url<br/><small>hermes/config.yaml</small>")
@@ -1759,8 +1759,8 @@ flowchart LR
     subgraph serve_api_config_tabby_config_yaml_82309306[".config/tabby/config.yaml"]
         tabby_config_tabby_config_hotkeys_25af44b9("hotkeys<br/><small>.config/tabby/config.yaml</small>")
         tabby_config_tabby_config_hotkeys_tab_2_00fbbea3("tab-2<br/><small>.config/tabby/config.yaml</small>")
-        tabby_config_tabby_config_hotkeys_tab_3_07223bb2("tab-3<br/><small>.config/tabby/config.yaml</small>")
     end
+    hermes_config_auxiliary_6dc7d2fe -->|contains| hermes_config_auxiliary_approval_d480dd6b
     hermes_config_auxiliary_approval_d480dd6b -->|contains| hermes_config_approval_provider_572e45cf
     hermes_config_auxiliary_approval_d480dd6b -->|contains| hermes_config_approval_model_6bebf9fa
     hermes_config_auxiliary_approval_d480dd6b -->|contains| hermes_config_approval_base_url_e69bad08
@@ -1772,11 +1772,11 @@ flowchart LR
     hermes_hermes_profiles_foca_config_tools_tool_se_3a772e45 -->|contains| hermes_hermes_profiles_foca_config_tool_search_s_da08985d
     hermes_hermes_profiles_foca_config_tools_tool_se_3a772e45 -->|contains| hermes_hermes_profiles_foca_config_tool_search_m_4859c0be
     tabby_config_tabby_config_hotkeys_25af44b9 -->|contains| tabby_config_tabby_config_hotkeys_tab_2_00fbbea3
-    tabby_config_tabby_config_hotkeys_25af44b9 -->|contains| tabby_config_tabby_config_hotkeys_tab_3_07223bb2
-    %% Omitted for readability: 126 nodes, 0 edges
+    %% Omitted for readability: 127 nodes, 0 edges
     class hermes_config_delegation_c388d66b function;
     class hermes_config_auxiliary_approval_d480dd6b function;
     class hermes_config_openrouter_94254717 api;
+    class hermes_config_auxiliary_6dc7d2fe function;
     class hermes_config_approval_provider_572e45cf function;
     class hermes_config_approval_model_6bebf9fa function;
     class hermes_config_approval_base_url_e69bad08 function;
@@ -1791,7 +1791,6 @@ flowchart LR
     class hermes_hermes_profiles_foca_config_tool_search_m_4859c0be function;
     class tabby_config_tabby_config_hotkeys_25af44b9 function;
     class tabby_config_tabby_config_hotkeys_tab_2_00fbbea3 function;
-    class tabby_config_tabby_config_hotkeys_tab_3_07223bb2 function;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -2061,13 +2060,13 @@ flowchart LR
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
       <tr><td><code>.config/tabby/config.yaml</code></td><td>100 nodes</td></tr>
-<tr><td><code>hermes/config.yaml</code></td><td>24 nodes</td></tr>
+<tr><td><code>hermes/config.yaml</code></td><td>25 nodes</td></tr>
 <tr><td><code>profiles/foca/config.yaml</code></td><td>20 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x138. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x139. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -4436,68 +4435,384 @@ flowchart LR
 </div>
 <hr>
 
-<!-- ====== 15. Hermes Foca Configyaml ====== -->
-<h2 id="hermes-foca-configyaml">15. Hermes Foca Configyaml</h2>
-<p>Hermes Foca Configyaml groups implementation around hermes, foca, configyaml, profiles, mostly in profiles/foca/config.yaml. This section covers 26 nodes and 25 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<!-- ====== 15. Hermes Configyaml Foca ====== -->
+<h2 id="hermes-configyaml-foca">15. Hermes Configyaml Foca</h2>
+<p>Hermes Configyaml Foca groups implementation around hermes, configyaml, foca, soulmd, mostly in hermes/config.yaml, profiles/foca/SOUL.md, hermes/.hermes/SOUL.md. This section covers 26 nodes and 28 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Hermes Foca Configyaml (26 nodes, 25 edges)
-    hermes_hermes_profiles_foca_config_9061574a("foca/config.yaml")
-    hermes_hermes_profiles_foca_config_human_delay_2fb55af7("human_delay<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_plugins_522e2fdd("plugins<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_context_b50cab36("context<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_cron_b659dae6("cron<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_goals_aac9826c("goals<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_file_read_max_4b00022d("file_read_max_chars<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_prompt_cachin_8e6ce77b("prompt_caching<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_toolsets_e0761521("toolsets<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_privacy_73f317e9("privacy<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_prefill_messa_4d06cddc("prefill_messages_file<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_timezone_94ea2ff5("timezone<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_command_allow_1cb6c835("command_allowlist<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_hooks_auto_ac_086927f3("hooks_auto_accept<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_logging_fc718450("logging<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_context_engin_e6704c7b("engine<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_cron_wrap_res_a2eba286("wrap_response<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_goals_max_tur_d9b0225c("max_turns<br/><small>profiles/foca/config.yaml</small>")
-    hermes_hermes_profiles_foca_config_9061574a -->|contains| hermes_hermes_profiles_foca_config_file_read_max_4b00022d
-    hermes_hermes_profiles_foca_config_9061574a -->|contains| hermes_hermes_profiles_foca_config_prompt_cachin_8e6ce77b
-    hermes_hermes_profiles_foca_config_9061574a -->|contains| hermes_hermes_profiles_foca_config_toolsets_e0761521
-    hermes_hermes_profiles_foca_config_9061574a -->|contains| hermes_hermes_profiles_foca_config_privacy_73f317e9
-    hermes_hermes_profiles_foca_config_9061574a -->|contains| hermes_hermes_profiles_foca_config_human_delay_2fb55af7
-    hermes_hermes_profiles_foca_config_9061574a -->|contains| hermes_hermes_profiles_foca_config_context_b50cab36
-    hermes_hermes_profiles_foca_config_9061574a -->|contains| hermes_hermes_profiles_foca_config_prefill_messa_4d06cddc
-    hermes_hermes_profiles_foca_config_9061574a -->|contains| hermes_hermes_profiles_foca_config_goals_aac9826c
-    hermes_hermes_profiles_foca_config_9061574a -->|contains| hermes_hermes_profiles_foca_config_timezone_94ea2ff5
-    hermes_hermes_profiles_foca_config_9061574a -->|contains| hermes_hermes_profiles_foca_config_command_allow_1cb6c835
-    hermes_hermes_profiles_foca_config_9061574a -->|contains| hermes_hermes_profiles_foca_config_plugins_522e2fdd
-    hermes_hermes_profiles_foca_config_9061574a -->|contains| hermes_hermes_profiles_foca_config_hooks_auto_ac_086927f3
-    hermes_hermes_profiles_foca_config_9061574a -->|contains| hermes_hermes_profiles_foca_config_cron_b659dae6
-    hermes_hermes_profiles_foca_config_9061574a -->|contains| hermes_hermes_profiles_foca_config_logging_fc718450
-    hermes_hermes_profiles_foca_config_context_b50cab36 -->|contains| hermes_hermes_profiles_foca_config_context_engin_e6704c7b
-    hermes_hermes_profiles_foca_config_cron_b659dae6 -->|contains| hermes_hermes_profiles_foca_config_cron_wrap_res_a2eba286
-    hermes_hermes_profiles_foca_config_goals_aac9826c -->|contains| hermes_hermes_profiles_foca_config_goals_max_tur_d9b0225c
+    %% Section: Hermes Configyaml Foca (26 nodes, 28 edges)
+    subgraph hermes_configyaml_foca_hermes_config_yaml_8fbae1a5["hermes/config.yaml"]
+        hermes_config_b7c9e962("hermes/config.yaml")
+        hermes_config_tool_output_61d8abec("tool_output<br/><small>hermes/config.yaml</small>")
+        hermes_config_context_9712e70c("context<br/><small>hermes/config.yaml</small>")
+        hermes_config_cron_b7e1be51("cron<br/><small>hermes/config.yaml</small>")
+        hermes_config_file_read_max_chars_54e2d3e3("file_read_max_chars<br/><small>hermes/config.yaml</small>")
+        hermes_config_prompt_caching_56638c70("prompt_caching<br/><small>hermes/config.yaml</small>")
+        hermes_config_toolsets_98d2061d("toolsets<br/><small>hermes/config.yaml</small>")
+        hermes_config_privacy_657d936a("privacy<br/><small>hermes/config.yaml</small>")
+        hermes_config_prefill_messages_file_d1ffa56e("prefill_messages_file<br/><small>hermes/config.yaml</small>")
+        hermes_config_goals_165df561("goals<br/><small>hermes/config.yaml</small>")
+        hermes_config_timezone_32bbb7ef("timezone<br/><small>hermes/config.yaml</small>")
+        hermes_config_command_allowlist_6a778a18("command_allowlist<br/><small>hermes/config.yaml</small>")
+        hermes_config_hooks_auto_accept_6ceaf7f0("hooks_auto_accept<br/><small>hermes/config.yaml</small>")
+        hermes_config_context_engine_0157530f("engine<br/><small>hermes/config.yaml</small>")
+        hermes_config_cron_wrap_response_7609a52a("wrap_response<br/><small>hermes/config.yaml</small>")
+        hermes_config_goals_max_turns_52b5e5a7("max_turns<br/><small>hermes/config.yaml</small>")
+    end
+    hermes_hermes_soul_ce186796("Mo persona SOUL.md (Hermes default prof...<br/><small>hermes/.hermes/SOUL.md</small>")
+    hermes_hermes_profiles_foca_config_a897a3be("Foca profile Hermes config (config.yaml)<br/><small>profiles/foca/config.yaml</small>")
+    hermes_config_b7c9e962 -->|references| hermes_hermes_soul_ce186796
+    hermes_config_b7c9e962 -->|contains| hermes_config_file_read_max_chars_54e2d3e3
+    hermes_config_b7c9e962 -->|contains| hermes_config_tool_output_61d8abec
+    hermes_config_b7c9e962 -->|contains| hermes_config_prompt_caching_56638c70
+    hermes_config_b7c9e962 -->|contains| hermes_config_toolsets_98d2061d
+    hermes_config_b7c9e962 -->|contains| hermes_config_privacy_657d936a
+    hermes_config_b7c9e962 -->|contains| hermes_config_context_9712e70c
+    hermes_config_b7c9e962 -->|contains| hermes_config_prefill_messages_file_d1ffa56e
+    hermes_config_b7c9e962 -->|contains| hermes_config_goals_165df561
+    hermes_config_b7c9e962 -->|contains| hermes_config_timezone_32bbb7ef
+    hermes_config_b7c9e962 -->|contains| hermes_config_command_allowlist_6a778a18
+    hermes_config_b7c9e962 -->|contains| hermes_config_hooks_auto_accept_6ceaf7f0
+    hermes_config_b7c9e962 -->|contains| hermes_config_cron_b7e1be51
+    hermes_config_context_9712e70c -->|contains| hermes_config_context_engine_0157530f
+    hermes_config_cron_b7e1be51 -->|contains| hermes_config_cron_wrap_response_7609a52a
+    hermes_config_goals_165df561 -->|contains| hermes_config_goals_max_turns_52b5e5a7
+    hermes_hermes_profiles_foca_config_a897a3be -->|references| hermes_config_b7c9e962
     %% Omitted for readability: 8 nodes, 0 edges
-    class hermes_hermes_profiles_foca_config_9061574a function;
-    class hermes_hermes_profiles_foca_config_human_delay_2fb55af7 function;
-    class hermes_hermes_profiles_foca_config_plugins_522e2fdd function;
-    class hermes_hermes_profiles_foca_config_context_b50cab36 function;
-    class hermes_hermes_profiles_foca_config_cron_b659dae6 function;
-    class hermes_hermes_profiles_foca_config_goals_aac9826c function;
-    class hermes_hermes_profiles_foca_config_file_read_max_4b00022d function;
-    class hermes_hermes_profiles_foca_config_prompt_cachin_8e6ce77b function;
-    class hermes_hermes_profiles_foca_config_toolsets_e0761521 function;
-    class hermes_hermes_profiles_foca_config_privacy_73f317e9 function;
-    class hermes_hermes_profiles_foca_config_prefill_messa_4d06cddc function;
-    class hermes_hermes_profiles_foca_config_timezone_94ea2ff5 function;
-    class hermes_hermes_profiles_foca_config_command_allow_1cb6c835 entry;
-    class hermes_hermes_profiles_foca_config_hooks_auto_ac_086927f3 ui;
-    class hermes_hermes_profiles_foca_config_logging_fc718450 function;
-    class hermes_hermes_profiles_foca_config_context_engin_e6704c7b function;
-    class hermes_hermes_profiles_foca_config_cron_wrap_res_a2eba286 function;
-    class hermes_hermes_profiles_foca_config_goals_max_tur_d9b0225c function;
+    class hermes_config_b7c9e962 function;
+    class hermes_config_tool_output_61d8abec function;
+    class hermes_config_context_9712e70c function;
+    class hermes_config_cron_b7e1be51 function;
+    class hermes_config_file_read_max_chars_54e2d3e3 function;
+    class hermes_config_prompt_caching_56638c70 function;
+    class hermes_config_toolsets_98d2061d function;
+    class hermes_config_privacy_657d936a function;
+    class hermes_config_prefill_messages_file_d1ffa56e function;
+    class hermes_config_goals_165df561 function;
+    class hermes_config_timezone_32bbb7ef function;
+    class hermes_config_command_allowlist_6a778a18 entry;
+    class hermes_config_hooks_auto_accept_6ceaf7f0 ui;
+    class hermes_config_context_engine_0157530f function;
+    class hermes_config_cron_wrap_response_7609a52a function;
+    class hermes_config_goals_max_turns_52b5e5a7 function;
+    class hermes_hermes_soul_ce186796 concept;
+    class hermes_hermes_profiles_foca_config_a897a3be klass;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>hermes/config.yaml</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Reads, resolves, or persists project configuration.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>command_allowlist</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-cmd">Entry</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>command_allowlist node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>context</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>context node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>engine</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>engine node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>cron</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>cron node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>wrap_response</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>wrap_response node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>file_read_max_chars</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>file_read_max_chars node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>goals</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>goals node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>max_turns</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>max_turns node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>hooks_auto_accept</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>hooks_auto_accept node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td><code>prefill_messages_file</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>prefill_messages_file node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td><code>privacy</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>privacy node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td><code>redact_pii</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>redact_pii node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td><code>prompt_caching</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Builds structured prompts for model calls.</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td><code>cache_ttl</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Caches analysis results or computes cache keys.</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td><code>timezone</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>timezone node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td><code>tool_output</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>tool_output node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td><code>max_bytes</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>max_bytes node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td><code>max_line_length</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>max_line_length node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td><code>max_lines</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>max_lines node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>21</td>
+  <td><code>toolsets</code><br><small style="color:var(--muted)">hermes/config.yaml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>toolsets node in hermes/config.yaml.</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td><code>Foca profile Hermes config (config.yaml)</code><br><small style="color:var(--muted)">profiles/foca/config.yaml</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Reads, resolves, or persists project configuration.</td>
+</tr>
+<tr>
+  <td>23</td>
+  <td><code>Foca persona SOUL.md (foca profile)</code><br><small style="color:var(--muted)">profiles/foca/SOUL.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Foca persona SOUL.md (foca profile).</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td><code>Mo persona SOUL.md (Hermes default profile)</code><br><small style="color:var(--muted)">hermes/.hermes/SOUL.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Mo persona SOUL.md (Hermes default profile).</td>
+</tr>
+<tr>
+  <td>25</td>
+  <td><code>Foca - senior software engineer &amp; architect persona</code><br><small style="color:var(--muted)">profiles/foca/SOUL.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Foca - senior software engineer &amp; architect persona.</td>
+</tr>
+<tr>
+  <td>26</td>
+  <td><code>Mo - peer-level assistant &amp; Hermes maintainer persona</code><br><small style="color:var(--muted)">hermes/.hermes/SOUL.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Mo - peer-level assistant &amp; Hermes maintainer persona.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>hermes/config.yaml</code></td><td>21 nodes</td></tr>
+<tr><td><code>hermes/.hermes/SOUL.md</code></td><td>2 nodes</td></tr>
+<tr><td><code>profiles/foca/SOUL.md</code></td><td>2 nodes</td></tr>
+<tr><td><code>profiles/foca/config.yaml</code></td><td>1 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x20, references x6, semantically similar to x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 16. Other ====== -->
+<h2 id="other">16. Other</h2>
+<p>Other groups implementation around hermes, configyaml, foca, profiles, mostly in profiles/foca/config.yaml, hermes/config.yaml, .config/oh-my-posh/gbs.omp.yaml. This section covers 838 nodes and 768 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Other (838 nodes, 768 edges)
+    subgraph other_scripts_wsl_setup_fedora_dev_sh_d2340b4f["_scripts/wsl-setup-fedora-dev.sh"]
+        scripts_wsl_setup_fedora_dev_sh_entry_7dbb36da("wsl-setup-fedora-dev.sh script<br/><small>_scripts/wsl-setup-fedora-dev.sh</small>")
+        scripts_wsl_setup_fedora_dev_stage_status_cb4b6d7d("stage_status()<br/><small>_scripts/wsl-setup-fedora-dev.sh</small>")
+        scripts_wsl_setup_fedora_dev_echo_warning_ecf0fa58("echo_warning()<br/><small>_scripts/wsl-setup-fedora-dev.sh</small>")
+        scripts_wsl_setup_fedora_dev_echo_error_8f7b3da0("echo_error()<br/><small>_scripts/wsl-setup-fedora-dev.sh</small>")
+        scripts_wsl_setup_fedora_dev_usage_9ec65e77("usage()<br/><small>_scripts/wsl-setup-fedora-dev.sh</small>")
+    end
+    subgraph other_win_tools_tools_Run_LocalWinEnvSetup_ps1_ab0b5d4f["win-tools/.tools/Run-LocalWinEnvSetup.ps1"]
+        win_tools_tools_run_localwinenvsetup_createalias_2e28bbae("CreateAlias()<br/><small>win-tools/.tools/Run-LocalWinEnvSetup.ps1</small>")
+        win_tools_tools_run_localwinenvsetup_write_color_01ae34c5("Write-Color()<br/><small>win-tools/.tools/Run-LocalWinEnvSetup.ps1</small>")
+        win_tools_tools_run_localwinenvsetup_exitwithmes_69ad2c63("ExitWithMessage()<br/><small>win-tools/.tools/Run-LocalWinEnvSetup.ps1</small>")
+        win_tools_tools_run_localwinenvsetup_readconfigf_dd3cf659("ReadConfigFile()<br/><small>win-tools/.tools/Run-LocalWinEnvSetup.ps1</small>")
+    end
+    subgraph other_antigravity_cli_user_config_statusline_sh_87544464["antigravity-cli/user-config/statusline.sh"]
+        antigravity_cli_user_config_statusline_sh_entry_7fbdb62d("statusline.sh script<br/><small>antigravity-cli/user-config/statusline.sh</small>")
+        antigravity_cli_user_config_statusline_pct_color_799663bf("pct_color()<br/><small>antigravity-cli/user-config/statusline.sh</small>")
+        antigravity_cli_user_config_statusline_fmt_ctx_s_9bbdc7d7("fmt_ctx_size()<br/><small>antigravity-cli/user-config/statusline.sh</small>")
+    end
+    subgraph other_setup_sh_bc2a115c["setup.sh"]
+        setup_sh_entry_6a444dbb("setup.sh script<br/><small>setup.sh</small>")
+        setup_select_packages_grid_0f0f5919("select_packages_grid()<br/><small>setup.sh</small>")
+        setup_render_grid_8598b488("_render_grid()<br/><small>setup.sh</small>")
+    end
+    nvim_config_nvim_init_3e625a8d("init.lua")
+    nvim_config_nvim_lua_plugins_alpha_b15f93cb("alpha.lua")
+    win_tools_tools_run_aitoolsupdate_invoke_rtkfrom_9a76bc83("Invoke-RtkFromSourceUpdate()<br/><small>win-tools/.tools/Run-AIToolsUpdate.ps1</small>")
+    win_tools_tools_run_localwinenvsetup_createalias_2e28bbae -->|calls| win_tools_tools_run_localwinenvsetup_write_color_01ae34c5
+    win_tools_tools_run_localwinenvsetup_exitwithmes_69ad2c63 -->|calls| win_tools_tools_run_localwinenvsetup_write_color_01ae34c5
+    win_tools_tools_run_localwinenvsetup_readconfigf_dd3cf659 -->|calls| win_tools_tools_run_localwinenvsetup_exitwithmes_69ad2c63
+    win_tools_tools_run_localwinenvsetup_readconfigf_dd3cf659 -->|calls| win_tools_tools_run_localwinenvsetup_write_color_01ae34c5
+    antigravity_cli_user_config_statusline_sh_entry_7fbdb62d -->|calls| antigravity_cli_user_config_statusline_pct_color_799663bf
+    antigravity_cli_user_config_statusline_sh_entry_7fbdb62d -->|calls| antigravity_cli_user_config_statusline_fmt_ctx_s_9bbdc7d7
+    scripts_wsl_setup_fedora_dev_sh_entry_7dbb36da -->|calls| scripts_wsl_setup_fedora_dev_stage_status_cb4b6d7d
+    scripts_wsl_setup_fedora_dev_sh_entry_7dbb36da -->|calls| scripts_wsl_setup_fedora_dev_echo_warning_ecf0fa58
+    scripts_wsl_setup_fedora_dev_sh_entry_7dbb36da -->|calls| scripts_wsl_setup_fedora_dev_echo_error_8f7b3da0
+    scripts_wsl_setup_fedora_dev_sh_entry_7dbb36da -->|calls| scripts_wsl_setup_fedora_dev_usage_9ec65e77
+    setup_select_packages_grid_0f0f5919 -->|calls| setup_render_grid_8598b488
+    setup_sh_entry_6a444dbb -->|calls| setup_select_packages_grid_0f0f5919
+    %% Omitted for readability: 820 nodes, 0 edges
+    class scripts_wsl_setup_fedora_dev_sh_entry_7dbb36da function;
+    class scripts_wsl_setup_fedora_dev_stage_status_cb4b6d7d function;
+    class scripts_wsl_setup_fedora_dev_echo_warning_ecf0fa58 function;
+    class scripts_wsl_setup_fedora_dev_echo_error_8f7b3da0 function;
+    class scripts_wsl_setup_fedora_dev_usage_9ec65e77 function;
+    class win_tools_tools_run_localwinenvsetup_createalias_2e28bbae function;
+    class win_tools_tools_run_localwinenvsetup_write_color_01ae34c5 function;
+    class win_tools_tools_run_localwinenvsetup_exitwithmes_69ad2c63 function;
+    class win_tools_tools_run_localwinenvsetup_readconfigf_dd3cf659 function;
+    class antigravity_cli_user_config_statusline_sh_entry_7fbdb62d function;
+    class antigravity_cli_user_config_statusline_pct_color_799663bf function;
+    class antigravity_cli_user_config_statusline_fmt_ctx_s_9bbdc7d7 function;
+    class setup_sh_entry_6a444dbb function;
+    class setup_select_packages_grid_0f0f5919 function;
+    class setup_render_grid_8598b488 function;
+    class nvim_config_nvim_init_3e625a8d function;
+    class nvim_config_nvim_lua_plugins_alpha_b15f93cb function;
+    class win_tools_tools_run_aitoolsupdate_invoke_rtkfrom_9a76bc83 function;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -5076,8 +5391,8 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>hermes/config.yaml</code></td><td>287 nodes</td></tr>
-<tr><td><code>profiles/foca/config.yaml</code></td><td>266 nodes</td></tr>
+      <tr><td><code>profiles/foca/config.yaml</code></td><td>291 nodes</td></tr>
+<tr><td><code>hermes/config.yaml</code></td><td>265 nodes</td></tr>
 <tr><td><code>.config/oh-my-posh/gbs.omp.yaml</code></td><td>35 nodes</td></tr>
 <tr><td><code>.config/oh-my-posh/gbs-text.omp.yaml</code></td><td>34 nodes</td></tr>
 <tr><td><code>moca/AGENTS.md</code></td><td>10 nodes</td></tr>

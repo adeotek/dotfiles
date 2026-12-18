@@ -7,5 +7,5 @@ OnFailure=hermes-update-notify.service
 [Service]
 Type=oneshot
 ExecStart=%h/.hermes/scripts/hermes-update-daily.sh
-TimeoutStartSec=30min
+TimeoutStartSec=60min
 Nice=10
