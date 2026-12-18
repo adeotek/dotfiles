@@ -152,3 +152,15 @@ copy_files_if_missing "$RDIR/moca/prompts" "$MOCA_CONFIG_DIR/prompts" "*.md" "$M
 # Create missing skills (a skill that already exists is the user's from then on;
 # on explicit override the template replaces it)
 copy_skills_if_missing "$RDIR/moca/skills" "$MOCA_CONFIG_DIR/skills" "$MOCA_OVERRIDE_CONFIG"
+
+# Set up RTK and Graphify: ensure the binaries exist, then seed/refresh moca's
+# bundled rtk and graphify skills.
+ensure_rtk_installed
+ensure_graphify_installed
+if command -v moca >/dev/null 2>&1; then
+  if [[ "$DRY_RUN" -ne "1" ]]; then
+    moca update skills
+  else
+    cecho "yellow" "DRY-RUN: moca update skills"
+  fi
+fi

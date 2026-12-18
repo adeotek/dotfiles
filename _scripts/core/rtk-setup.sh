@@ -55,12 +55,25 @@ fi
 if command -v opencode &> /dev/null; then
   cecho "yellow" "Setting up rtk for opencode..."
   if [[ "$DRY_RUN" -ne "1" ]]; then
-    rtk init -g --opencode
+    # --opencode also wires Claude Code, which offers to download rtk-proxy;
+    # the env var makes rtk skip that prompt as if answered No.
+    RTK_ONRAMP_DISABLED=1 rtk init -g --opencode
   else
-    cecho "yellow" "DRY-RUN: rtk init -g --opencode"
+    cecho "yellow" "DRY-RUN: RTK_ONRAMP_DISABLED=1 rtk init -g --opencode"
   fi
 else
   cecho "yellow" "opencode is not installed. Skipping rtk opencode setup."
+fi
+
+if command -v pi &> /dev/null; then
+  cecho "yellow" "Setting up rtk for pi..."
+  if [[ "$DRY_RUN" -ne "1" ]]; then
+    rtk init -g --agent pi
+  else
+    cecho "yellow" "DRY-RUN: rtk init -g --agent pi"
+  fi
+else
+  cecho "yellow" "pi is not installed. Skipping rtk pi setup."
 fi
 
 if command -v claude &> /dev/null; then

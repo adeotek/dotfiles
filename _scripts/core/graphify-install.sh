@@ -142,6 +142,19 @@ EOF
   fi
 fi
 
+# Register the Hermes skill (~/.hermes/skills/graphify/SKILL.md)
+if command -v hermes >/dev/null 2>&1 || [[ -d "$HOME/.hermes" ]]; then
+  if [[ "$DRY_RUN" -ne "1" ]]; then
+    if graphify install --platform hermes; then
+      cecho "green" "[hermes] graphify skill registered."
+    else
+      cecho "red" "Failed to register graphify skill for Hermes."
+    fi
+  else
+    cecho "yellow" "DRY-RUN: graphify install --platform hermes"
+  fi
+fi
+
 # Verify
 if [[ "$DRY_RUN" -ne "1" ]]; then
   if command -v graphify >/dev/null 2>&1; then

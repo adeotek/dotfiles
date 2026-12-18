@@ -113,3 +113,7 @@ if [[ "$DRY_RUN" -ne "1" ]]; then
 else
   cecho "yellow" "DRY-RUN: Patch $SETTINGS_FILE with $RDIR/antigravity-cli/user-config/settings-part.json using jq"
 fi
+
+# Set up RTK and Graphify for Antigravity
+setup_rtk_agent antigravity
+setup_graphify_agent antigravity

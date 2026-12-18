@@ -144,3 +144,7 @@ if [[ "${HEADROOM_HERMES:-}" =~ ^[Yy]$ ]]; then
 else
   cecho "green" "[hermes] setup complete."
 fi
+
+# Set up RTK and Graphify for Hermes Agent
+setup_rtk_agent hermes
+setup_graphify_agent hermes

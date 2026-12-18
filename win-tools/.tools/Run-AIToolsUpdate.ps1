@@ -296,7 +296,17 @@ if ($MyInvocation.InvocationName -ne '.') {
         # Re-apply the rtk hooks/plugins for every installed agent (moca has no integration)
         if (Has claude) { Run rtk 'init', '-g', '--auto-patch' }
         if (HasAntigravity) { Run rtk 'init', '-g', '--agent', 'antigravity' }
-        if (Has opencode) { Run rtk 'init', '-g', '--opencode' }
+        if (Has opencode) {
+            # --opencode also wires Claude Code, which offers to download rtk-proxy;
+            # the env var makes rtk skip that prompt as if answered No.
+            $savedOnramp = $env:RTK_ONRAMP_DISABLED
+            $env:RTK_ONRAMP_DISABLED = '1'
+            try { Run rtk 'init', '-g', '--opencode' }
+            finally {
+                if ($null -eq $savedOnramp) { Remove-Item Env:RTK_ONRAMP_DISABLED -ErrorAction SilentlyContinue }
+                else { $env:RTK_ONRAMP_DISABLED = $savedOnramp }
+            }
+        }
         if (Has pi) { Run rtk 'init', '-g', '--agent', 'pi' }
         if (Has hermes) { Run rtk 'init', '--agent', 'hermes' }
     }
