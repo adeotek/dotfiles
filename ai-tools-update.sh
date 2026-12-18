@@ -122,7 +122,9 @@ if has rtk; then
     run rtk rtk init -g --agent antigravity
   fi
   if has opencode; then
-    run rtk rtk init -g --opencode
+    # --opencode also wires Claude Code, which offers to download rtk-proxy;
+    # the env var makes rtk skip that prompt as if answered No.
+    run rtk env RTK_ONRAMP_DISABLED=1 rtk init -g --opencode
   fi
   if has pi; then
     run rtk rtk init -g --agent pi

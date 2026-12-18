@@ -202,3 +202,7 @@ copy_prompts_if_missing "$RDIR/pi/prompts" "$PI_AGENT_DIR/prompts" "$PI_OVERRIDE
 
 # Credential note
 cecho "white" "Note: the opencode-go provider needs OPENCODE_API_KEY exported or a 'pi /login opencode-go' login."
+
+# Set up RTK and Graphify for Pi
+setup_rtk_agent pi
+setup_graphify_agent pi

@@ -152,3 +152,7 @@ fi
 copy_files_if_missing "$RDIR/opencode/agents"  "$HOME/.config/opencode/agents"  "*.md" "$OC_OVERRIDE_CONFIG"
 copy_skills_if_missing  "$RDIR/opencode/skills" "$HOME/.config/opencode/skills" "$OC_OVERRIDE_CONFIG"
 copy_files_if_missing "$RDIR/opencode/plugins" "$HOME/.config/opencode/plugins" "*.ts" "$OC_OVERRIDE_CONFIG"
+
+# Set up RTK and Graphify for OpenCode
+setup_rtk_agent opencode
+setup_graphify_agent opencode

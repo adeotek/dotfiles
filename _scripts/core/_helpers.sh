@@ -553,6 +553,69 @@ function enable_lingering() {
   fi
 }
 
+# Ensure the RTK binary is installed; when missing, source the full RTK setup
+# (installs RTK and configures every detected agent).
+function ensure_rtk_installed() {
+  if ! command -v rtk >/dev/null 2>&1; then
+    source "$CDIR/rtk-setup.sh"
+  fi
+}
+
+# Ensure Graphify is installed; when missing, source the full Graphify install
+# (installs Graphify and registers every detected agent).
+function ensure_graphify_installed() {
+  if ! command -v graphify >/dev/null 2>&1; then
+    source "$CDIR/graphify-install.sh"
+  fi
+}
+
+# Set up RTK for one agent, installing RTK first when missing.
+# Usage: setup_rtk_agent <claude|antigravity|opencode|pi|hermes>
+function setup_rtk_agent() {
+  local agent="$1"
+  if ! command -v rtk >/dev/null 2>&1; then
+    source "$CDIR/rtk-setup.sh"
+    return $?
+  fi
+  local -a rtk_cmd
+  case "$agent" in
+    claude) rtk_cmd=(rtk init -g --auto-patch) ;;
+    antigravity) rtk_cmd=(rtk init -g --agent antigravity) ;;
+    opencode) rtk_cmd=(env RTK_ONRAMP_DISABLED=1 rtk init -g --opencode) ;;
+    pi) rtk_cmd=(rtk init -g --agent pi) ;;
+    hermes) rtk_cmd=(rtk init --agent hermes) ;;
+    *)
+      cecho "red" "Unknown RTK agent: $agent"
+      return 1
+      ;;
+  esac
+  if [[ "$DRY_RUN" -ne "1" ]]; then
+    "${rtk_cmd[@]}"
+  else
+    cecho "yellow" "DRY-RUN: ${rtk_cmd[*]}"
+  fi
+}
+
+# Set up Graphify for one agent, installing Graphify first when missing.
+# Usage: setup_graphify_agent <claude|antigravity|opencode|pi|hermes>
+function setup_graphify_agent() {
+  local agent="$1"
+  if ! command -v graphify >/dev/null 2>&1; then
+    source "$CDIR/graphify-install.sh"
+    return $?
+  fi
+  if [[ "$DRY_RUN" -ne "1" ]]; then
+    if graphify install --platform "$agent"; then
+      cecho "green" "[$agent] graphify skill registered."
+    else
+      cecho "red" "Failed to register graphify skill for $agent."
+      return 1
+    fi
+  else
+    cecho "yellow" "DRY-RUN: graphify install --platform $agent"
+  fi
+}
+
 # Main
 # NOTE: sourcing this file self-invokes process_args with the caller's "$@"
 # (when the caller received any arguments), which is how setup.sh/update.sh and
