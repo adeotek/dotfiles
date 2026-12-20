@@ -21,6 +21,46 @@
   // …at this effort. Clamped like modelEffort.
   "modelHardEffort": "high",
 
+  // Providers. The five built-in providers below (anthropic, openai,
+  // opencode-go, opencode, openrouter) are already known — every one is listed
+  // by `/login` and `/model` whether or not it appears here. An entry is only
+  // needed to change a URL, add a model, or point the key at another variable.
+  // `apiKey` MUST be "env:VAR" — a literal secret in this file is a config error.
+  // "providers": {
+    // "anthropic":   { "auth": "api_key", "apiKey": "env:ANTHROPIC_API_KEY" }, // API key only — subscription OAuth is not permitted
+    // "openai":      { "auth": "api_key", "apiKey": "env:OPENAI_API_KEY" },    // or "oauth" + `moca login openai` (ChatGPT subscription)
+    // "opencode-go": { "auth": "api_key", "apiKey": "env:OPENCODE_API_KEY" },  // OpenCode Go tier (subscription)
+    // "opencode":    { "auth": "api_key", "apiKey": "env:OPENCODE_API_KEY" },  // OpenCode Zen, pay-as-you-go — same account key unless overridden
+    // "openrouter":  { "auth": "api_key", "apiKey": "env:OPENROUTER_API_KEY" } // one key, many models; ids keep their vendor prefix
+    // A model row may also set "temperature" (0..2; 0..1 on anthropic-messages)
+    // and, for a server that does not publish its reasoning levels, its thinking
+    // knob: "thinkingMode" ("none"|"openai"|"effort-object"|"adaptive"|"budget")
+    // plus "thinkingLevelMap": { "low": "low", "medium": "medium", "high": "high" }.
+    // A custom or local provider (vLLM, LM Studio, Ollama, a gateway):
+    // "vllm": {
+    //   "baseUrl": "http://localhost:8000/v1",
+    //   "baseUrls": { "openai-completions": "http://localhost:8000/v1" },  // per-protocol override
+    //   "protocol": "openai-completions",            // required for a custom provider
+    //   "auth": "api_key", "apiKey": "env:VLLM_API_KEY",
+    //   "models": { "qwen3-coder": { "contextWindow": 131072, "maxOutputTokens": 32768,
+    //                                "temperature": 0.2, "thinkingMode": "openai",
+    //                                "thinkingLevelMap": { "low": "low", "medium": "medium", "high": "high" },
+    //                                "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 } } }
+    // },
+    // "ollama": { "baseUrl": "http://localhost:11434", "defaultContextWindow": 32768 }
+    //   local provider; models and their thinking levels are discovered. Match
+    //   the server's OLLAMA_CONTEXT_LENGTH once here: defaultContextWindow sizes
+    //   every model whose Modelfile reports no num_ctx and that declares no
+    //   contextWindow of its own (an explicit contextWindow or a reported
+    //   num_ctx still wins; without either, 16384 is assumed and warned).
+    // "ollama": {
+    //   "baseUrl": "http://localhost:11434",
+    //   "defaultContextWindow": 131072,
+    //   "models": {
+    //     "qwen4:35b-a3b": { "contextWindow": 131072, "temperature": 0.6, "maxOutputTokens": 16384 }
+    //   }
+    // }
+  // },
   // ---------------------------------------------------------------------------
   // Permissions (SPECS §4, §11). `--mode` overrides the mode for one run.
   // ---------------------------------------------------------------------------
@@ -39,14 +79,6 @@
     // Auto mode's one-shot classifier for commands the risk tables cannot judge.
     "auto": { "classifier": true, "model": "opencode-go/deepseek-v4.1-flash" }
   },
-
-  // Code mode (docs/specs/codemode.md): "on" declares an exclusive `codemode`
-  // tool (plus `web`) and demotes every other builtin to script-only; "off" is
-  // the ordinary surface. Absent means "off". User config only — a project's
-  // `.moca/config.jsonc` may not set it, and changing it needs a new process.
-  // EXPERIMENTAL (v0.9.0). Measured 0.74 tokens per solved task on a 97-file change and 1.25 on a
-  // small read-only task: enable it for bulk work, not as a default.
-  // "codemode": { "mode": "on" },      // "off" | "on"
 
   // ---------------------------------------------------------------------------
   // Shell (SPECS §10). `allow` is the first-word allowlist for the `shell` tool.
@@ -92,46 +124,12 @@
     "progressNudgeAt": 12, // tool batches with no file change before one "start acting" nudge; 0 disables
     "compactAtPercent": 75, // operating trigger as % of the effective window; 0 = reserve trigger
     "maxWindowTokens": 0, // working-window cap; 0 = the model's advertised window (no cap)
-    "summaryModel": "" // optional provider/model for compaction summaries; empty = model
+    "summaryModel": "", // optional provider/model for compaction summaries; empty = model
+    "meter": true, // per-batch [meter: …] runtime line on the last tool result; false disables
+    "maxInputTokens": 0, // opt-in run ceiling: input tokens before a graceful wrap-up; 0 = off
+    "maxWallSeconds": 0, // opt-in run ceiling: wall-clock seconds before a graceful wrap-up; 0 = off
+    "cacheKeepaliveSeconds": 240 // Anthropic cache refresh during a blocking shell/codemode call; 0 = off, must be < 300
   },
-
-  // ---------------------------------------------------------------------------
-  // Self-managed project skills (SPECS §12). OFF unless this is true — the only
-  // opt-in; a trusted project file can opt a repository out with false.
-  // ---------------------------------------------------------------------------
-  "skills": {
-    "selfManaged": false
-    // The end-of-run recording nudge is on by default; false turns it off.
-    // "recordNudge": true
-  },
-
-  // Providers. The three built-ins below are already known: an entry is only
-  // needed to change a URL, add a model, or point the key at another variable.
-  // `apiKey` MUST be "env:VAR" — a literal secret in this file is a config error.
-  // "providers": {
-    // "anthropic":   { "auth": "api_key", "apiKey": "env:ANTHROPIC_API_KEY" }, // API key only — subscription OAuth is not permitted
-    // "openai":      { "auth": "api_key", "apiKey": "env:OPENAI_API_KEY" },    // or "oauth" + `moca login openai` (ChatGPT subscription)
-    // "opencode-go": { "auth": "api_key", "apiKey": "env:OPENCODE_API_KEY" },  // OpenCode Go tier (subscription)
-    // "opencode":    { "auth": "api_key", "apiKey": "env:OPENCODE_API_KEY" },  // OpenCode Zen, pay-as-you-go — same account key unless overridden
-    // "openrouter":  { "auth": "api_key", "apiKey": "env:OPENROUTER_API_KEY" } // one key, many models; ids keep their vendor prefix
-    // A custom or local provider (vLLM, LM Studio, Ollama, a gateway):
-    // "vllm": {
-    //   "baseUrl": "http://localhost:8000/v1",
-    //   "baseUrls": { "openai-completions": "http://localhost:8000/v1" },  // per-protocol override
-    //   "protocol": "openai-completions",            // required for a custom provider
-    //   "auth": "api_key", "apiKey": "env:VLLM_API_KEY",
-    //   "models": { "qwen3-coder": { "contextWindow": 131072, "maxOutputTokens": 32768,
-    //                                "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 } } }
-    // },
-    // "ollama": { "baseUrl": "http://localhost:11434" }   // local provider; models are discovered
-    // "ollama": {
-    //   "baseUrl": "http://localhost:11434",
-    //   "defaultContextWindow": 131072,
-    //   "models": {
-    //     "qwen4:35b-a3b": { "contextWindow": 131072, "temperature": 0.6, "maxOutputTokens": 16384 }
-    //   }
-    // }
-  // },
 
   // Pre-edit snapshots under the data dir; how long they are kept.
   "snapshot": { "retentionDays": 60 }, // 0 = keep forever
@@ -144,13 +142,31 @@
     "notify": "osc9" // "osc9" (desktop notification) | "bell" | "off"
     // Colors: each role takes a #rrggbb hex or an ANSI color number (0-255).
     // Every role has a built-in default in internal/tui/theme.go, and the
-    // interactive builder (docs/tui-theme-builder.html) emits a ready block.
+    // interactive builder (docs/themes/tui-theme-builder.html) emits a ready block.
     // "theme": {
     //   "both": { "accent": "#d97706" },
     //   "dark": { "userBg": "#141618", "respBg": "#0a1619" },
     //   "light": { "userBg": "#f6f8fa" }
     // }
   },
+
+  // ---------------------------------------------------------------------------
+  // Self-managed project skills (SPECS §12). OFF unless this is true — the only
+  // opt-in; a trusted project file can opt a repository out with false.
+  // ---------------------------------------------------------------------------
+  "skills": {
+    "selfManaged": false
+    // The end-of-run recording nudge is on by default; false turns it off.
+    // "recordNudge": true
+  },
+
+  // Code mode (docs/specs/codemode.md): "on" declares an exclusive `codemode`
+  // tool (plus `web`) and demotes every other builtin to script-only; "off" is
+  // the ordinary surface. Absent means "off". User config only — a project's
+  // `.moca/config.jsonc` may not set it, and changing it needs a new process.
+  // EXPERIMENTAL (v0.9.0). Measured 0.74 tokens per solved task on a 97-file change and 1.25 on a
+  // small read-only task: enable it for bulk work, not as a default.
+  // "codemode": { "mode": "off" },      // "off" | "on"
 
   // Diagnostic log: ~/.local/state/moca/logs (MOCA_LOG overrides for one run).
   "log": { "level": "debug" } // "info" | "debug" | "off"
