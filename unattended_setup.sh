@@ -22,6 +22,8 @@
 # GLOBAL OPTIONS:
 #   --packages <list>     Comma-separated list of packages to install/setup
 #                         Example: --packages git,nvim,tmux,docker
+#   --dotnet-version <ver> .NET SDK major.minor version for the dotnet task
+#                         (default: 11.0; installs alongside existing SDKs)
 #   -v, --verbose         Enable verbose output for debugging
 #   --dry-run             Perform a dry run without making actual changes
 #   -h, --help            Show help and exit
@@ -65,7 +67,7 @@
 ###
 
 # Init
-declare -A ARGS=(["packages"]="")
+declare -A ARGS=(["packages"]="" ["dotnet-version"]="")
 if [[ -d "${0%/*}" ]]; then
   RDIR="$(cd "${0%/*}" && pwd)"
 else
@@ -96,6 +98,7 @@ if [[ "$HELP_REQUESTED" -eq 1 ]]; then
   cecho "cyan" "  (default: init)   Perform the installation/setup process"
   cecho "white" "Options:"
   cecho "cyan" "  --packages <list> Comma-separated list of packages to install/setup"
+  cecho "cyan" "  --dotnet-version <ver> .NET SDK version for the dotnet task (default: $OPT_DOTNET_DEFAULT_VERSION)"
   cecho "cyan" "  --dry-run         Perform a dry run without making actual changes"
   cecho "cyan" "  -h, --help        Show this help and exit"
   cecho "cyan" "  -v, --verbose     Enable verbose output for debugging"
@@ -113,6 +116,12 @@ if [[ -z "${ARGS["packages"]}" ]]; then
   cecho "red" "ERROR: --packages argument is required!"
   cecho "white" "Usage: $0 --packages <package1,package2,...> [OPTIONS]"
   cecho "white" "Use '$0 ls' to list all available packages"
+  exit 1
+fi
+
+# Validate optional arguments
+if [[ -n "${ARGS["dotnet-version"]}" && ! "${ARGS["dotnet-version"]}" =~ ^[0-9]+\.[0-9]+$ ]]; then
+  cecho "red" "ERROR: Invalid --dotnet-version value: [${ARGS["dotnet-version"]}] (expected major.minor, e.g. 8.0)"
   exit 1
 fi
 
@@ -157,8 +166,13 @@ for pkg in "${SELECTED_PACKAGES[@]}"
 do
   pkg_task_type="${TASK_TYPES["$pkg"]}"  # Get task type (install/setup)
   # Forward the task's default args, e.g. --prompt for bash/zsh (default prompt
-  # tool) and --upgrade for nodejs (explicit request: check the version)
+  # tool) and --upgrade for nodejs/dotnet (explicit request: check the version)
   pkg_args="${TASK_ARGS[$pkg]:-}"
+  # dotnet: forward the version override (or default) so unattended runs never
+  # stop at the interactive version prompt in dotnet-install.sh
+  if [[ "$pkg" == "dotnet" ]]; then
+    pkg_args="$pkg_args --version ${ARGS["dotnet-version"]:-$OPT_DOTNET_DEFAULT_VERSION}"
+  fi
   decho "magenta" "Processing $pkg ($pkg_task_type) with default settings"
   # shellcheck disable=SC2086  # intentional word-split to pass multiple flags
   # shellcheck source=/dev/null
