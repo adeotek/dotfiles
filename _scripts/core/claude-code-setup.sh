@@ -150,6 +150,6 @@ else
   cecho "yellow" "DRY-RUN: Patch $HOME/.claude/settings.json with $RDIR/claude-code/user-config/settings-part.json using jq"
 fi
 
-# Set up RTK and Graphify for Claude Code
-setup_rtk_agent claude
-setup_graphify_agent claude
+# Set up RTK and Graphify for Claude Code (skip when not installed)
+setup_rtk_agent claude true
+setup_graphify_agent claude true

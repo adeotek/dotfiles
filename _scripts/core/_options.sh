@@ -177,6 +177,9 @@ declare -A TASK_TYPES=(
 
 declare -A TASK_ARGS=(
   ["bash"]="--prompt $OPT_BASH_DEFAULT_PROMPT"
+  # An explicit dotnet request checks the requested SDK version and installs it
+  # alongside existing ones on mismatch (dependency-style sourcing keeps skipping)
+  ["dotnet"]="--upgrade 1"
   # An explicit nodejs request asks for the version and upgrades on mismatch
   # (scripts that source nodejs-install.sh as a dependency do not pass this)
   ["nodejs"]="--upgrade 1"

@@ -94,6 +94,9 @@ For automated setups (CI/CD, provisioning):
 ./unattended_setup.sh --packages base-tools,git,zsh,docker,nodejs
 ./unattended_setup.sh --packages git,nvim,tmux --verbose
 ./unattended_setup.sh --packages docker,nodejs --dry-run
+
+# Install an additional .NET SDK alongside the installed/default version
+./unattended_setup.sh --packages dotnet --dotnet-version 8.0
 ```
 
 ## 📦 Available Packages
@@ -110,7 +113,7 @@ The following packages can be installed individually or in groups:
 ### Development Languages & Runtimes
 - **nodejs** - Node.js runtime (v26, configurable)
 - **golang** - Go programming language (v1.27.3)
-- **dotnet** - .NET SDK (v11.0)
+- **dotnet** - .NET SDK (v11.0 default; `--dotnet-version <ver>` installs another version alongside)
 - **rustup** - Rust toolchain installer
 - **uv** - Python package and project manager (Astral)
 - **mise** - Polyglot runtime/version manager

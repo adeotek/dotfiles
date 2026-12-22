@@ -570,10 +570,16 @@ function ensure_graphify_installed() {
 }
 
 # Set up RTK for one agent, installing RTK first when missing.
-# Usage: setup_rtk_agent <claude|antigravity|opencode|pi|hermes>
+# Usage: setup_rtk_agent <claude|antigravity|opencode|pi|hermes> [skip_install]
+# skip_install=true skips installing RTK when missing (and skips the agent setup).
 function setup_rtk_agent() {
   local agent="$1"
+  local skip_install="${2:-false}"
   if ! command -v rtk >/dev/null 2>&1; then
+    if [[ "$skip_install" == "true" || "$skip_install" == "1" ]]; then
+      cecho "yellow" "[rtk] not installed — skipping $agent setup."
+      return 0
+    fi
     source "$CDIR/rtk-setup.sh"
     return $?
   fi
@@ -597,10 +603,16 @@ function setup_rtk_agent() {
 }
 
 # Set up Graphify for one agent, installing Graphify first when missing.
-# Usage: setup_graphify_agent <claude|antigravity|opencode|pi|hermes>
+# Usage: setup_graphify_agent <claude|antigravity|opencode|pi|hermes> [skip_install]
+# skip_install=true skips installing Graphify when missing (and skips the agent setup).
 function setup_graphify_agent() {
   local agent="$1"
+  local skip_install="${2:-false}"
   if ! command -v graphify >/dev/null 2>&1; then
+    if [[ "$skip_install" == "true" || "$skip_install" == "1" ]]; then
+      cecho "yellow" "[graphify] not installed — skipping $agent setup."
+      return 0
+    fi
     source "$CDIR/graphify-install.sh"
     return $?
   fi

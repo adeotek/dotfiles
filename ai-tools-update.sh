@@ -5,8 +5,15 @@
 # Usage: ./ai-tools-update.sh [--dry-run]
 ###
 
-DRY_RUN="0"
-[[ "$1" == "--dry-run" ]] && DRY_RUN="1"
+# Init
+if [[ -d "${0%/*}" ]]; then
+  RDIR="$(cd "${0%/*}" && pwd)"
+else
+  RDIR="$PWD"
+fi
+CDIR="$RDIR/_scripts/core"
+# shellcheck disable=SC1091
+source "$CDIR/_helpers.sh"
 
 FAILED=()
 
@@ -91,7 +98,9 @@ if has graphify; then
   fi
   # Re-register the graphify skill for every installed agent (moca has no integration)
   if has claude; then
-    run graphify graphify install --platform claude
+    if ! setup_graphify_agent claude true; then
+      FAILED+=("graphify: graphify install --platform claude")
+    fi
   fi
   if has_antigravity; then
     run graphify graphify install --platform antigravity
@@ -116,7 +125,9 @@ if has rtk; then
   fi
   # Re-apply the rtk hooks/plugins for every installed agent (moca has no integration)
   if has claude; then
-    run rtk rtk init -g --auto-patch
+    if ! setup_rtk_agent claude true; then
+      FAILED+=("rtk: rtk init -g --auto-patch")
+    fi
   fi
   if has_antigravity; then
     run rtk rtk init -g --agent antigravity
