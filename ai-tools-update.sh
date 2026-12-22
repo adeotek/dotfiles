@@ -41,7 +41,8 @@ if has claude; then
   if has jq; then
     while IFS= read -r plugin; do
       run claude claude plugin update "$plugin"
-    done < <(claude plugin list --json 2>/dev/null | jq -r '.[].id')
+    # synced and builtin plugins are not updatable
+    done < <(claude plugin list --json 2>/dev/null | jq -r '.[].id | select((endswith("@synced") or endswith("@builtin")) | not)')
   else
     echo "  jq not found — skipping plugin updates"
   fi

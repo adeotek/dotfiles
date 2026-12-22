@@ -1,17 +1,17 @@
 # Graph Report - .dotfiles  (2026-12-22)
 
 ## Corpus Check
-- 217 files · ~105,752 words
+- 218 files · ~105,851 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 44 file(s) not represented in the graph (top: (none) 8, .toml 8, .service 6)
 
 ## Summary
-- 2179 nodes · 2769 edges · 217 communities (169 shown, 48 thin omitted)
+- 2181 nodes · 2770 edges · 221 communities (170 shown, 51 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 183 edges (avg confidence: 0.59)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `986baaa6`
+- Built from commit: `505e83d3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -76,7 +76,7 @@
 - properties
 - slack
 - tts
-- openrouter
+- nodejs-install.sh
 - tts
 - agent
 - agent
@@ -166,6 +166,7 @@
 - code_execution
 - matrix
 - mattermost
+- human_delay
 - slack
 - tool_output
 - Memory safety model (preview)
@@ -210,7 +211,10 @@
 - statusline.sh
 - mapped_shell_names
 - starship-install.sh
+- antigravity-cli-setup.sh
+- fastfetch-install.sh
 - moca-stub-sandbox/SKILL.md
+- moca-update-check/SKILL.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `hotkeys` - 100 edges
@@ -258,7 +262,7 @@
 - **Claude Code Statusline Variants** — claude_code_user_config_statusline_command, claude_code_user_config_statusline_command_win, claude_code_user_config_statusline_slim [INFERRED 0.95]
 - **Windows Network & Firewall Tools** — win_tools_tools_add_winfirewallrule, win_tools_tools_get_winfirewallrulebyport, win_tools_run_port_listen, win_tools_run_port_probe [INFERRED 0.95]
 
-## Communities (217 total, 48 thin omitted)
+## Communities (221 total, 51 thin omitted)
 
 ### Community 0 - "git-authors-cleanup.sh"
 Cohesion: 0.12
@@ -266,7 +270,7 @@ Nodes (44): AGENT_AUTHORS, AGENT_COAUTHORS, AGENT_COMMITTERS, backup_repo(), bui
 
 ### Community 1 - "homebrew-install.sh"
 Cohesion: 0.08
-Nodes (12): base-tools-install.sh script, glow-install.sh script, HOMEBREW_NO_ASK, homebrew-install.sh script, nvim-setup.sh script, onefetch-install.sh script, rtk-install.sh script, rtk-setup.sh script (+4 more)
+Nodes (17): base-tools-install.sh script, github-cli-install.sh script, glow-install.sh script, increase_ulimit(), install_package(), HOMEBREW_NO_ASK, homebrew-install.sh script, lsp-servers-install.sh script (+9 more)
 
 ### Community 2 - "Dotfiles README"
 Cohesion: 0.09
@@ -301,8 +305,8 @@ Cohesion: 0.11
 Nodes (17): git commit *, git push *, rm *, sudo *, /tmp/*, *auth.json, *.env, *.env.example (+9 more)
 
 ### Community 10 - "claude-code-setup.sh"
-Cohesion: 0.10
-Nodes (16): AI Coding Tools (claude-code + opencode), Claude Code Plugin Marketplace, antigravity-cli-install.sh script, ANTIGRAVITY_CLI_PLUGINS, claude-code-install.sh script, CLAUDECODE_MARKETPLACES, CLAUDECODE_PLUGINS, get_nodejs_version() (+8 more)
+Cohesion: 0.18
+Nodes (8): AI Coding Tools (claude-code + opencode), Claude Code Plugin Marketplace, claude-code-install.sh script, CLAUDECODE_MARKETPLACES, CLAUDECODE_PLUGINS, opencode-install.sh script, playwright-install.sh script, Run-LocalWinEnvSetup.ps1 (Windows Dev Setup)
 
 ### Community 11 - "AdeoTEK Scripting Best Practices (Strictly Enforced)"
 Cohesion: 0.18
@@ -313,8 +317,8 @@ Cohesion: 0.24
 Nodes (7): config.bash script, COLORTERM, EDITOR, LC_ALL, path_append(), path_prepend(), Shell PATH Setup (Homebrew/Rust/Go/dotnet)
 
 ### Community 13 - "kitty-install.sh"
-Cohesion: 0.28
-Nodes (5): Install-Then-Setup Pattern, Terminal Emulator, kitty-setup.sh script, tabby-install.sh script, tabby-setup.sh script
+Cohesion: 0.24
+Nodes (6): Install-Then-Setup Pattern, Terminal Emulator, kitty-install.sh script, kitty-setup.sh script, tabby-install.sh script, tabby-setup.sh script
 
 ### Community 15 - "cc-sessions.sh"
 Cohesion: 0.29
@@ -325,8 +329,8 @@ Cohesion: 0.02
 Nodes (100): hotkeys, clear, close-pane, close-tab, combine-tabs, command-selector, copy, copy-current-path (+92 more)
 
 ### Community 18 - "install_package"
-Cohesion: 0.07
-Nodes (28): aws-cli-install.sh script, gcp-cli-install.sh script, ghostty-install.sh script, ghostty-setup.sh script, git-install.sh script, git-setup.sh script, github-cli-install.sh script, decho() (+20 more)
+Cohesion: 0.08
+Nodes (19): aws-cli-install.sh script, gcp-cli-install.sh script, ghostty-install.sh script, ghostty-setup.sh script, decho(), execute_command(), rename_dir_if_exists(), rename_file_if_exists() (+11 more)
 
 ### Community 19 - "dotnet-unit-testing Skill (opencode)"
 Cohesion: 0.70
@@ -390,7 +394,7 @@ Nodes (4): 📝 Code Template, 🛠 Core Methodology, .NET Unit Test Expert Skil
 
 ### Community 66 - "_helpers.sh"
 Cohesion: 0.07
-Nodes (20): Dry-Run Safety Pattern, Dry-Run Pattern in PowerShell Tools, Multi-Distro Support (Arch/Debian/Fedora), OS-Dispatch Pattern (case $CURRENT_OS_ID), stow_package() Helper Function, ansible-cleanup.sh script, fastfetch-install.sh script, fastfetch-setup.sh script (+12 more)
+Nodes (21): Dry-Run Safety Pattern, Dry-Run Pattern in PowerShell Tools, Multi-Distro Support (Arch/Debian/Fedora), OS-Dispatch Pattern (case $CURRENT_OS_ID), stow_package() Helper Function, ansible-cleanup.sh script, git-install.sh script, git-setup.sh script (+13 more)
 
 ### Community 67 - "pi-install.sh"
 Cohesion: 0.04
@@ -444,9 +448,9 @@ Nodes (4): slack, allowed_channels, free_response_channels, require_mention
 Cohesion: 0.05
 Nodes (43): voice, diarize, language_code, model_id, tag_audio_events, voice_id, audio_tags, model (+35 more)
 
-### Community 81 - "openrouter"
-Cohesion: 0.50
-Nodes (4): openrouter, min_coding_score, response_cache, response_cache_ttl
+### Community 81 - "nodejs-install.sh"
+Cohesion: 0.43
+Nodes (6): get_nodejs_version(), nodejs_version_matches(), nodejs_versions_match(), nodejs-install.sh script, pi_node_ok(), pi-install.sh script
 
 ### Community 82 - "tts"
 Cohesion: 0.05
@@ -800,6 +804,10 @@ Nodes (4): matrix, allowed_rooms, free_response_rooms, require_mention
 Cohesion: 0.50
 Nodes (4): mattermost, allowed_channels, free_response_channels, require_mention
 
+### Community 171 - "human_delay"
+Cohesion: 0.50
+Nodes (4): human_delay, max_ms, min_ms, mode
+
 ### Community 172 - "slack"
 Cohesion: 0.50
 Nodes (4): slack, allowed_channels, free_response_channels, require_mention
@@ -937,23 +945,23 @@ Cohesion: 0.17
 Nodes (10): Shell Prompt Customization Tool, bash-setup.sh script, process_args(), _helpers.sh script, nerd-fonts-install.sh script, oh-my-posh-install.sh script, oh-my-posh-setup.sh script, starship-install.sh script (+2 more)
 
 ## Knowledge Gaps
-- **62 isolated node(s):** `CLAUDECODE_MARKETPLACES`, `CLAUDECODE_PLUGINS`, `MINIMAL_TASKS`, `CONSOLE_ONLY_TASKS`, `CONSOLE_TASKS` (+57 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1456 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **48 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **62 isolated node(s):** `MINIMAL_TASKS`, `CONSOLE_ONLY_TASKS`, `CONSOLE_TASKS`, `CONSOLE_EXTRA_TASKS`, `ALL_CONSOLE_TASKS` (+57 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1458 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **51 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `auxiliary` connect `auxiliary` to `foca/config.yaml`, `approval`, `vision`, `compression`, `curator`, `kanban_decomposer`, `mcp`, `monitor`, `profile_describer`, `skills_hub`, `title_generation`, `triage_specifier`, `tts_audio_tags`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
-- **What connects `CLAUDECODE_MARKETPLACES`, `CLAUDECODE_PLUGINS`, `MINIMAL_TASKS` to the rest of the system?**
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
+- **What connects `MINIMAL_TASKS`, `CONSOLE_ONLY_TASKS`, `CONSOLE_TASKS` to the rest of the system?**
   _62 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `git-authors-cleanup.sh` be split into smaller, more focused modules?**
   _Cohesion score 0.1191919191919192 - nodes in this community are weakly interconnected._
 - **Why does `display` connect `git-install.sh` to `foca/config.yaml`?**
   _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `homebrew-install.sh` be split into smaller, more focused modules?**
-  _Cohesion score 0.08307692307692308 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08266129032258064 - nodes in this community are weakly interconnected._
 - **Why does `agent` connect `agent` to `foca/config.yaml`?**
   _High betweenness centrality (0.013) - this node is a cross-community bridge._
 - **Should `Dotfiles README` be split into smaller, more focused modules?**
