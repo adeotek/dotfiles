@@ -99,6 +99,7 @@ format = '[](bg:#1d2230 bold fg:white)[$all_status$ahead_behind]($style)[|](b
 [dotnet]
 symbol = ''
 detect_extensions = ['cs', 'csproj', 'sln', 'xsln', 'fsproj', 'xproj']
+detect_files = ['global.json', 'Directory.Build.props', 'Directory.Build.targets', 'Packages.props']
 style = 'bg:#1d2230 bold fg:cyan'
 version_format = '${raw}'
 format = '[$symbol($version)]($style)[|](bg:#1d2230 fg:blue)'
@@ -223,16 +224,16 @@ disabled = true
 description = "NX version (walks up from cwd looking for nx.json)"
 symbol = "nx"
 style = "bg:#1d2230 bold fg:cyan"
-format = '[$symbol($output)]($style)[|](bg:#1d2230 fg:blue)'
+format = '([$symbol$output]($style)[|](bg:#1d2230 fg:blue))'
 shell = ["cmd", "/C", "node", "-e"]
-when = "var p=process.cwd(),d=require('path').dirname;while(p!==d(p)){try{require('fs').accessSync(p+'/nx.json');process.exit(0)}catch(e){p=d(p)}}process.exit(1)"
-command = "var p=process.cwd(),d=require('path').dirname;while(p!==d(p)){try{require('fs').accessSync(p+'/nx.json');break}catch(e){p=d(p)}}try{process.stdout.write(require(p+'/node_modules/nx/package.json').version)}catch(e){}"
+when = true
+command = "var p=process.cwd(),d=require('path').dirname,f=require('fs');while(!f.existsSync(p+'/nx.json')){if(p===d(p))process.exit(0);p=d(p)}try{process.stdout.write(require(p+'/node_modules/nx/package.json').version)}catch(e){}"
 
 [custom.angular]
 description = "Angular version (walks up from cwd looking for @angular/core)"
 symbol = ""
 style = "bg:#1d2230 bold fg:purple"
-format = '[$symbol($output)]($style)[|](bg:#1d2230 fg:blue)'
+format = '([$symbol$output]($style)[|](bg:#1d2230 fg:blue))'
 shell = ["cmd", "/C", "node", "-e"]
-when = "var p=process.cwd(),d=require('path').dirname;while(p!==d(p)){try{require('fs').accessSync(p+'/node_modules/@angular/core/package.json');process.exit(0)}catch(e){p=d(p)}}process.exit(1)"
-command = "var p=process.cwd(),d=require('path').dirname;while(p!==d(p)){try{require('fs').accessSync(p+'/node_modules/@angular/core/package.json');break}catch(e){p=d(p)}}try{process.stdout.write(require(p+'/node_modules/@angular/core/package.json').version)}catch(e){}"
+when = true
+command = "var p=process.cwd(),d=require('path').dirname,f=require('fs');while(!f.existsSync(p+'/node_modules/@angular/core/package.json')){if(p===d(p))process.exit(0);p=d(p)}try{process.stdout.write(require(p+'/node_modules/@angular/core/package.json').version)}catch(e){}"

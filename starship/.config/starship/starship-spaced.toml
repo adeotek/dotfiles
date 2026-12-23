@@ -103,6 +103,7 @@ format = '[ ](bold white)[$all_status$ahead_behind]($style)[  ](blue)'
 [dotnet]
 symbol = ''
 detect_extensions = ['cs', 'csproj', 'sln', 'xsln', 'fsproj', 'xproj']
+detect_files = ['global.json', 'Directory.Build.props', 'Directory.Build.targets', 'Packages.props']
 style = 'bold cyan'
 version_format = '${raw}'
 format = '[$symbol($version)]($style)[  ](blue)'
@@ -224,23 +225,17 @@ error_symbol = '[❯](bold red)'
 disabled = true
 
 [custom.nx]
-description = "NX version (shown when nx.json found in git root)"
+description = "NX version (walks up from cwd looking for nx.json)"
 symbol = "nx"
 style = "bold cyan"
-format = '[$symbol($output)]($style)[  ](blue)'
-detect_files = []
-detect_folders = []
-detect_extensions = []
-when = 'root=$(git rev-parse --show-toplevel 2>/dev/null) && test -n "$root" && test -f "$root/nx.json"'
-command = 'node -p "require(\"$(git rev-parse --show-toplevel)/node_modules/nx/package.json\").version" 2>/dev/null'
+format = '([$symbol$output]($style)[  ](blue))'
+when = true
+command = 'd=$PWD; while [ -n "$d" ] && [ ! -f "$d/nx.json" ]; do [ "$d" = / ] && { d=; break; }; d=${d%/*}; done; [ -n "$d" ] || exit 0; f="$d/node_modules/nx/package.json"; [ -f "$f" ] || exit 0; if command -v jq >/dev/null 2>&1; then jq -r ".version // empty" "$f" 2>/dev/null; else while IFS= read -r line; do case "$line" in *"version"*) v=${line#*"version"}; v=${v#*:}; v=${v#*\"}; v=${v%%\"*}; printf "%s" "$v"; break;; esac; done < "$f"; fi'
 
 [custom.angular]
-description = "Angular version (shown when @angular/core is installed at git root)"
+description = "Angular version (walks up from cwd looking for @angular/core)"
 symbol = ""
 style = "bold purple"
-format = '[$symbol($output)]($style)[  ](blue)'
-detect_files = []
-detect_folders = []
-detect_extensions = []
-when = 'root=$(git rev-parse --show-toplevel 2>/dev/null) && test -n "$root" && test -f "$root/node_modules/@angular/core/package.json"'
-command = 'node -p "require(\"$(git rev-parse --show-toplevel)/node_modules/@angular/core/package.json\").version" 2>/dev/null'
+format = '([$symbol$output]($style)[  ](blue))'
+when = true
+command = 'd=$PWD; while [ -n "$d" ] && [ ! -f "$d/node_modules/@angular/core/package.json" ]; do [ "$d" = / ] && { d=; break; }; d=${d%/*}; done; [ -n "$d" ] || exit 0; f="$d/node_modules/@angular/core/package.json"; if command -v jq >/dev/null 2>&1; then jq -r ".version // empty" "$f" 2>/dev/null; else while IFS= read -r line; do case "$line" in *"version"*) v=${line#*"version"}; v=${v#*:}; v=${v#*\"}; v=${v%%\"*}; printf "%s" "$v"; break;; esac; done < "$f"; fi'
