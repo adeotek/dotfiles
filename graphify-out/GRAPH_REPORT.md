@@ -1,17 +1,17 @@
-# Graph Report - .dotfiles  (2026-12-22)
+# Graph Report - .dotfiles  (2026-12-27)
 
 ## Corpus Check
-- 218 files · ~105,851 words
+- 219 files · ~105,910 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 44 file(s) not represented in the graph (top: (none) 8, .toml 8, .service 6)
 
 ## Summary
-- 2181 nodes · 2770 edges · 221 communities (170 shown, 51 thin omitted)
+- 2183 nodes · 2771 edges · 223 communities (171 shown, 52 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 183 edges (avg confidence: 0.59)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `505e83d3`
+- Built from commit: `293e5a8e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -215,6 +215,8 @@
 - fastfetch-install.sh
 - moca-stub-sandbox/SKILL.md
 - moca-update-check/SKILL.md
+- openrouter
+- moca-starship-check/SKILL.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `hotkeys` - 100 edges
@@ -262,7 +264,7 @@
 - **Claude Code Statusline Variants** — claude_code_user_config_statusline_command, claude_code_user_config_statusline_command_win, claude_code_user_config_statusline_slim [INFERRED 0.95]
 - **Windows Network & Firewall Tools** — win_tools_tools_add_winfirewallrule, win_tools_tools_get_winfirewallrulebyport, win_tools_run_port_listen, win_tools_run_port_probe [INFERRED 0.95]
 
-## Communities (221 total, 51 thin omitted)
+## Communities (223 total, 52 thin omitted)
 
 ### Community 0 - "git-authors-cleanup.sh"
 Cohesion: 0.12
@@ -481,8 +483,8 @@ Cohesion: 0.09
 Nodes (22): Foca profile Hermes config (config.yaml), Foca persona SOUL.md (foca profile), Mo persona SOUL.md (Hermes default profile), command_allowlist, context, engine, cron, wrap_response (+14 more)
 
 ### Community 89 - "foca/config.yaml"
-Cohesion: 0.08
-Nodes (25): command_allowlist, context, engine, cron, wrap_response, file_read_max_chars, goals, max_turns (+17 more)
+Cohesion: 0.09
+Nodes (21): command_allowlist, context, engine, cron, wrap_response, file_read_max_chars, goals, max_turns (+13 more)
 
 ### Community 90 - "terminal"
 Cohesion: 0.08
@@ -944,25 +946,29 @@ Nodes (3): fmt_ctx_size(), pct_color(), statusline.sh script
 Cohesion: 0.17
 Nodes (10): Shell Prompt Customization Tool, bash-setup.sh script, process_args(), _helpers.sh script, nerd-fonts-install.sh script, oh-my-posh-install.sh script, oh-my-posh-setup.sh script, starship-install.sh script (+2 more)
 
+### Community 221 - "openrouter"
+Cohesion: 0.50
+Nodes (4): openrouter, min_coding_score, response_cache, response_cache_ttl
+
 ## Knowledge Gaps
 - **62 isolated node(s):** `MINIMAL_TASKS`, `CONSOLE_ONLY_TASKS`, `CONSOLE_TASKS`, `CONSOLE_EXTRA_TASKS`, `ALL_CONSOLE_TASKS` (+57 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1458 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **51 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1460 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **52 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `auxiliary` connect `auxiliary` to `foca/config.yaml`, `approval`, `vision`, `compression`, `curator`, `kanban_decomposer`, `mcp`, `monitor`, `profile_describer`, `skills_hub`, `title_generation`, `triage_specifier`, `tts_audio_tags`?**
-  _High betweenness centrality (0.017) - this node is a cross-community bridge._
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **What connects `MINIMAL_TASKS`, `CONSOLE_ONLY_TASKS`, `CONSOLE_TASKS` to the rest of the system?**
   _62 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `git-authors-cleanup.sh` be split into smaller, more focused modules?**
   _Cohesion score 0.1191919191919192 - nodes in this community are weakly interconnected._
 - **Why does `display` connect `git-install.sh` to `foca/config.yaml`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
 - **Should `homebrew-install.sh` be split into smaller, more focused modules?**
   _Cohesion score 0.08266129032258064 - nodes in this community are weakly interconnected._
 - **Why does `agent` connect `agent` to `foca/config.yaml`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **Should `Dotfiles README` be split into smaller, more focused modules?**
   _Cohesion score 0.08923076923076922 - nodes in this community are weakly interconnected._
