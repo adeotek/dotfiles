@@ -60,7 +60,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
 <div class="container">
 
 <h1>.dotfiles — Complete Call Flow &amp; Architecture Documentation</h1>
-<p class="subtitle">Generated from graphify knowledge graph: 2181 nodes, 2770 edges, 221 communities. Commit: 505e83d</p>
+<p class="subtitle">Generated from graphify knowledge graph: 2183 nodes, 2771 edges, 223 communities. Commit: 293e5a8</p>
 
 <div class="nav">
     <a href="#overview">Architecture Overview</a>
@@ -94,9 +94,9 @@ flowchart LR
     class BUILD_GRAPH_321CBB04 module;
     ANALYSIS_CLUSTERING_C79796DA("Analysis &amp; Clustering<br/><small>10 nodes</small>")
     class ANALYSIS_CLUSTERING_C79796DA module;
-    CLI_SKILLS_9964CBB8("CLI &amp; Skill Installers<br/><small>490 nodes</small>")
+    CLI_SKILLS_9964CBB8("CLI &amp; Skill Installers<br/><small>492 nodes</small>")
     class CLI_SKILLS_9964CBB8 module;
-    INGEST_CACHE_UPDATE_FF457338("Ingestion &amp; Updates<br/><small>231 nodes</small>")
+    INGEST_CACHE_UPDATE_FF457338("Ingestion &amp; Updates<br/><small>209 nodes</small>")
     class INGEST_CACHE_UPDATE_FF457338 module;
     SERVE_API_35EC8E86("Serving API<br/><small>144 nodes</small>")
     class SERVE_API_35EC8E86 module;
@@ -116,20 +116,20 @@ flowchart LR
     class TABBY_CONFIGYAML_CONFIG_9AE7695F module;
     HERMES_CONFIGYAML_FOCA_BAFE04BA("Hermes Configyaml Foca<br/><small>25 nodes</small>")
     class HERMES_CONFIGYAML_FOCA_BAFE04BA module;
-    OTHER_D0941E68("Other<br/><small>825 nodes</small>")
+    OTHER_D0941E68("Other<br/><small>847 nodes</small>")
     class OTHER_D0941E68 module;
-    INGEST_CACHE_UPDATE_FF457338 -->|contains x26| OTHER_D0941E68
     HERMES_CONFIGYAML_FOCA_BAFE04BA -->|contains x25| OTHER_D0941E68
-    OTHER_D0941E68 -->|contains x6| INGEST_CACHE_UPDATE_FF457338
+    OTHER_D0941E68 -->|contains x8| INGEST_CACHE_UPDATE_FF457338
     INGEST_CACHE_UPDATE_FF457338 -->|references x4| CLI_SKILLS_9964CBB8
+    OTHER_D0941E68 -->|contains x3| SERVE_API_35EC8E86
+    INGEST_CACHE_UPDATE_FF457338 -->|contains x2| OTHER_D0941E68
     HERMES_CONFIGYAML_FOCA_BAFE04BA -->|contains x2| SERVE_API_35EC8E86
     HERMES_CONFIGYAML_FOCA_BAFE04BA -->|contains x2| EXTRACT_PIPELINE_5F350230
-    INGEST_CACHE_UPDATE_FF457338 -->|contains x2| EXTRACT_PIPELINE_5F350230
-    INGEST_CACHE_UPDATE_FF457338 -->|contains x2| SERVE_API_35EC8E86
+    OTHER_D0941E68 -->|contains x2| EXTRACT_PIPELINE_5F350230
     ANALYSIS_CLUSTERING_C79796DA -->|references| CLI_SKILLS_9964CBB8
-    OTHER_D0941E68 -->|contains| SERVE_API_35EC8E86
     OTHER_D0941E68 -->|references| CLI_SKILLS_9964CBB8
     CLI_SKILLS_9964CBB8 -->|implements| OTHER_D0941E68
+    TABBY_CONFIGYAML_CONFIG_9AE7695F -->|contains| SERVE_API_35EC8E86
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -146,7 +146,7 @@ flowchart LR
     <h4>Architecture Layers</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>Layer</th><th>Nodes</th><th>Communities</th></tr>
-      <tr><td>Extraction Pipeline</td><td>87</td><td><code>80, 82, 54</code></td></tr><tr><td>Graph Build</td><td>95</td><td><code>6, 7, 9, 63, 201, 213</code></td></tr><tr><td>Analysis &amp; Clustering</td><td>10</td><td><code>12</code></td></tr><tr><td>CLI &amp; Skill Installers</td><td>490</td><td><code>0, 66, 28, 1, 18, 2, 4, 216, 77, 186, 8, 10, 11, 13, 64, 179, 180, 181, 182, 185, 188, 81, 35, 62, 166, 191, 199, 21, 19, 194, 208, 65, 69, 197, 217, 218, 26, 25, 165, 200, 204, 205, 219, 32, 33, 57, 50</code></td></tr><tr><td>Ingestion &amp; Updates</td><td>231</td><td><code>78, 27, 86, 89, 5, 101, 99, 123, 126, 138, 150, 68, 29, 176, 220, 41, 44, 61</code></td></tr><tr><td>Serving API</td><td>144</td><td><code>17, 96, 97, 122, 152, 211</code></td></tr><tr><td>Security &amp; Global Graph</td><td>26</td><td><code>100, 102</code></td></tr><tr><td>Tests &amp; Fixtures</td><td>36</td><td><code>36, 23</code></td></tr><tr><td>Hermes Configyaml Resume</td><td>48</td><td><code>67</code></td></tr><tr><td>Hermes Profiles Foca</td><td>48</td><td><code>72</code></td></tr><tr><td>Hermes Configyaml Timeout</td><td>41</td><td><code>83</code></td></tr><tr><td>Hermes Foca Profiles</td><td>41</td><td><code>84</code></td></tr><tr><td>Tabby Configyaml Config</td><td>34</td><td><code>85</code></td></tr><tr><td>Hermes Configyaml Foca</td><td>25</td><td><code>88</code></td></tr><tr><td>Other</td><td>825</td><td><code>90, 91, 92, 93, 94, 95, 87, 98, 103, 104, 105, 106, 107, 108, 109, 110, 111, 177, 34, 73, 113, 114, 115, 116, 117, 118, 174, 178, 183, 184, 3, 119, 120, 121, 14, 15, 187, 189, 124, 127, 139, 151, 16, 209, 125, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 190, 192, 20, 212, 22, 153, 154, 155, 156, 157, 158, 159, 160, 193, 195, 24, 112, 161, 162, 163, 164, 167, 168, 169, 170, 171, 172, 173, 196, 198, 214, 70, 71, 74, 75, 79, 30, 31, 37, 38, 175, 202, 203, 206, 207, 215, 39, 40, 42, 43, 45, 46, 210, 47, 48, 49, 51, 52, 53, 55, 56, 58, 59, 60, 76</code></td></tr>
+      <tr><td>Extraction Pipeline</td><td>87</td><td><code>80, 82, 54</code></td></tr><tr><td>Graph Build</td><td>95</td><td><code>6, 7, 9, 63, 201, 213</code></td></tr><tr><td>Analysis &amp; Clustering</td><td>10</td><td><code>12</code></td></tr><tr><td>CLI &amp; Skill Installers</td><td>492</td><td><code>0, 66, 28, 1, 18, 2, 4, 216, 77, 186, 8, 10, 11, 13, 64, 179, 180, 181, 182, 185, 188, 81, 35, 62, 166, 191, 199, 21, 19, 194, 208, 65, 69, 197, 217, 218, 26, 25, 165, 200, 204, 205, 219, 222, 32, 33, 57, 50</code></td></tr><tr><td>Ingestion &amp; Updates</td><td>209</td><td><code>78, 27, 86, 5, 101, 99, 123, 126, 138, 150, 68, 221, 29, 176, 220, 41, 44, 61</code></td></tr><tr><td>Serving API</td><td>144</td><td><code>17, 96, 97, 122, 152, 211</code></td></tr><tr><td>Security &amp; Global Graph</td><td>26</td><td><code>100, 102</code></td></tr><tr><td>Tests &amp; Fixtures</td><td>36</td><td><code>36, 23</code></td></tr><tr><td>Hermes Configyaml Resume</td><td>48</td><td><code>67</code></td></tr><tr><td>Hermes Profiles Foca</td><td>48</td><td><code>72</code></td></tr><tr><td>Hermes Configyaml Timeout</td><td>41</td><td><code>83</code></td></tr><tr><td>Hermes Foca Profiles</td><td>41</td><td><code>84</code></td></tr><tr><td>Tabby Configyaml Config</td><td>34</td><td><code>85</code></td></tr><tr><td>Hermes Configyaml Foca</td><td>25</td><td><code>88</code></td></tr><tr><td>Other</td><td>847</td><td><code>90, 91, 89, 92, 93, 94, 95, 87, 98, 103, 104, 105, 106, 107, 108, 109, 110, 111, 177, 34, 73, 113, 114, 115, 116, 117, 118, 174, 178, 183, 184, 3, 119, 120, 121, 14, 15, 187, 189, 124, 127, 139, 151, 16, 209, 125, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 190, 192, 20, 212, 22, 153, 154, 155, 156, 157, 158, 159, 160, 193, 195, 24, 112, 161, 162, 163, 164, 167, 168, 169, 170, 171, 172, 173, 196, 198, 214, 70, 71, 74, 75, 79, 30, 31, 37, 38, 175, 202, 203, 206, 207, 215, 39, 40, 42, 43, 45, 46, 210, 47, 48, 49, 51, 52, 53, 55, 56, 58, 59, 60, 76</code></td></tr>
     </table>
   </div>
   <div class="card">
@@ -158,7 +158,7 @@ flowchart LR
   <div class="card">
     <h4>Graph Report Highlights</h4>
     <ul>
-      <li>2181 nodes · 2770 edges · 221 communities (170 shown, 51 thin omitted)</li>
+      <li>2183 nodes · 2771 edges · 223 communities (171 shown, 52 thin omitted)</li>
       <li>Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 183 edges (avg confidence: 0.59)</li>
       <li>Token cost: 0 input · 0 output</li>
       <li>1. `hotkeys` - 100 edges</li>
@@ -1023,12 +1023,12 @@ flowchart LR
 
 <!-- ====== 5. CLI & Skill Installers ====== -->
 <h2 id="cli-skills">5. CLI &amp; Skill Installers</h2>
-<p>CLI &amp; Skill Installers groups implementation around scripts, installsh, opencode, skills, mostly in tools/.tools/git-authors-cleanup.sh, _scripts/core/_helpers.sh, skills/dotnet-backend-expert/SKILL.md. This section covers 490 nodes and 852 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>CLI &amp; Skill Installers groups implementation around scripts, installsh, opencode, skills, mostly in tools/.tools/git-authors-cleanup.sh, _scripts/core/_helpers.sh, skills/dotnet-backend-expert/SKILL.md. This section covers 492 nodes and 853 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: CLI &amp; Skill Installers (490 nodes, 852 edges)
+    %% Section: CLI &amp; Skill Installers (492 nodes, 853 edges)
     subgraph cli_skills_tools_tools_git_authors_cleanup_sh_c88416ad["tools/.tools/git-authors-cleanup.sh"]
         tools_tools_git_authors_cleanup_sh_entry_8aa8acbb("git-authors-cleanup.sh script<br/><small>tools/.tools/git-authors-cleanup.sh</small>")
         tools_tools_git_authors_cleanup_backup_repo_30b3c7ec("backup_repo()<br/><small>tools/.tools/git-authors-cleanup.sh</small>")
@@ -1071,7 +1071,7 @@ flowchart LR
     tools_tools_git_authors_cleanup_sh_entry_8aa8acbb -->|calls| tools_tools_git_authors_cleanup_build_rewrite_in_5da1390c
     tools_tools_git_authors_cleanup_sh_entry_8aa8acbb -->|calls| tools_tools_git_authors_cleanup_die_f8b27d34
     tools_tools_git_authors_cleanup_vlog_dc173bb0 -->|calls| tools_tools_git_authors_cleanup_cecho_33dfb37b
-    %% Omitted for readability: 472 nodes, 0 edges
+    %% Omitted for readability: 474 nodes, 0 edges
     class tools_tools_git_authors_cleanup_sh_entry_8aa8acbb function;
     class tools_tools_git_authors_cleanup_backup_repo_30b3c7ec function;
     class tools_tools_git_authors_cleanup_cecho_33dfb37b function;
@@ -1370,19 +1370,19 @@ flowchart LR
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: calls x312, contains x215, defines x109, references x44. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x312, contains x216, defines x109, references x44. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
 
 <!-- ====== 6. Ingestion & Updates ====== -->
 <h2 id="ingest-cache-update">6. Ingestion &amp; Updates</h2>
-<p>Ingestion &amp; Updates groups implementation around posh, hermes, tools, configyaml, mostly in profiles/foca/config.yaml, .config/oh-my-posh/gbs-text.omp.yaml, tools/.tools/cache-clean.sh. This section covers 231 nodes and 361 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Ingestion &amp; Updates groups implementation around posh, hermes, tools, config, mostly in .config/oh-my-posh/gbs-text.omp.yaml, tools/.tools/cache-clean.sh, .config/oh-my-posh/gbs.omp.yaml. This section covers 209 nodes and 338 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Ingestion &amp; Updates (231 nodes, 361 edges)
+    %% Section: Ingestion &amp; Updates (209 nodes, 338 edges)
     tools_tools_cache_clean_sh_entry_739f6806("cache-clean.sh script<br/><small>tools/.tools/cache-clean.sh</small>")
     tools_tools_cache_clean_step_node_ca182165("step_node()<br/><small>tools/.tools/cache-clean.sh</small>")
     tools_tools_cache_clean_step_system_817eccce("step_system()<br/><small>tools/.tools/cache-clean.sh</small>")
@@ -1425,7 +1425,7 @@ flowchart LR
     tools_tools_cache_clean_step_brew_4c841c9a -->|calls| tools_tools_cache_clean_have_b4e101b0
     tools_tools_cache_clean_step_brew_4c841c9a -->|calls| tools_tools_cache_clean_vlog_49fa4dd0
     tools_tools_cache_clean_step_brew_4c841c9a -->|calls| tools_tools_cache_clean_measure_3673c0d6
-    %% Omitted for readability: 213 nodes, 9 edges
+    %% Omitted for readability: 191 nodes, 9 edges
     class tools_tools_cache_clean_sh_entry_739f6806 function;
     class tools_tools_cache_clean_step_node_ca182165 function;
     class tools_tools_cache_clean_step_system_817eccce function;
@@ -1712,10 +1712,10 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>profiles/foca/config.yaml</code></td><td>52 nodes</td></tr>
-<tr><td><code>.config/oh-my-posh/gbs-text.omp.yaml</code></td><td>43 nodes</td></tr>
+      <tr><td><code>.config/oh-my-posh/gbs-text.omp.yaml</code></td><td>43 nodes</td></tr>
 <tr><td><code>tools/.tools/cache-clean.sh</code></td><td>40 nodes</td></tr>
 <tr><td><code>.config/oh-my-posh/gbs.omp.yaml</code></td><td>33 nodes</td></tr>
+<tr><td><code>profiles/foca/config.yaml</code></td><td>30 nodes</td></tr>
 <tr><td><code>hermes/config.yaml</code></td><td>26 nodes</td></tr>
 <tr><td><code>_scripts/core/_options.sh</code></td><td>16 nodes</td></tr>
 <tr><td><code>ai-tools-update.sh</code></td><td>6 nodes</td></tr>
@@ -1724,7 +1724,7 @@ flowchart LR
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x154, calls x146, defines x56, references x3. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x146, contains x131, defines x56, references x3. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -4743,12 +4743,12 @@ flowchart LR
 
 <!-- ====== 16. Other ====== -->
 <h2 id="other">16. Other</h2>
-<p>Other groups implementation around hermes, configyaml, profiles, foca, mostly in profiles/foca/config.yaml, hermes/config.yaml, .config/oh-my-posh/gbs.omp.yaml. This section covers 825 nodes and 740 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Other groups implementation around hermes, configyaml, foca, profiles, mostly in profiles/foca/config.yaml, hermes/config.yaml, .config/oh-my-posh/gbs.omp.yaml. This section covers 847 nodes and 785 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Other (825 nodes, 740 edges)
+    %% Section: Other (847 nodes, 785 edges)
     subgraph other_setup_sh_bc2a115c["setup.sh"]
         setup_sh_entry_6a444dbb("setup.sh script<br/><small>setup.sh</small>")
         setup_select_packages_grid_0f0f5919("select_packages_grid()<br/><small>setup.sh</small>")
@@ -4787,7 +4787,7 @@ flowchart LR
     setup_sh_entry_6a444dbb -->|calls| setup_show_usage_1ff50c14
     scripts_wsl_setup_fedora_dev_sh_entry_7dbb36da -->|calls| scripts_wsl_setup_fedora_dev_stage_status_cb4b6d7d
     scripts_wsl_setup_fedora_dev_sh_entry_7dbb36da -->|calls| scripts_wsl_setup_fedora_dev_echo_warning_ecf0fa58
-    %% Omitted for readability: 807 nodes, 0 edges
+    %% Omitted for readability: 829 nodes, 0 edges
     class setup_sh_entry_6a444dbb function;
     class setup_select_packages_grid_0f0f5919 function;
     class setup_render_grid_8598b488 function;
@@ -5074,7 +5074,7 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>profiles/foca/config.yaml</code></td><td>269 nodes</td></tr>
+      <tr><td><code>profiles/foca/config.yaml</code></td><td>291 nodes</td></tr>
 <tr><td><code>hermes/config.yaml</code></td><td>267 nodes</td></tr>
 <tr><td><code>.config/oh-my-posh/gbs.omp.yaml</code></td><td>35 nodes</td></tr>
 <tr><td><code>.config/oh-my-posh/gbs-text.omp.yaml</code></td><td>34 nodes</td></tr>
@@ -5086,7 +5086,7 @@ flowchart LR
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x676, calls x19, defines x17, imports x16. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x721, calls x19, defines x17, imports x16. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -5196,17 +5196,17 @@ flowchart LR
   <div class="card">
     <h4>Graph</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>Nodes</td><td>2181</td></tr>
-      <tr><td>Edges</td><td>2770</td></tr>
+      <tr><td>Nodes</td><td>2183</td></tr>
+      <tr><td>Edges</td><td>2771</td></tr>
       <tr><td>Hyperedges</td><td>13</td></tr>
-      <tr><td>Communities</td><td>221</td></tr>
+      <tr><td>Communities</td><td>223</td></tr>
       <tr><td>Documented Sections</td><td>15</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Edge Confidence</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>EXTRACTED</td><td>2587</td></tr>
+      <tr><td>EXTRACTED</td><td>2588</td></tr>
       <tr><td>INFERRED</td><td>183</td></tr>
       <tr><td>AMBIGUOUS</td><td>0</td></tr>
     </table>
@@ -5215,7 +5215,7 @@ flowchart LR
 
 <div style="text-align:center; padding:40px 0; color: var(--muted); font-size:0.9rem;">
   <p>.dotfiles — Architecture Documentation</p>
-  <p>Generated: 2026-12-22 20:37 UTC · graphify callflow-html</p>
+  <p>Generated: 2026-12-27 21:41 UTC · graphify callflow-html</p>
 </div>
 
 </div><!-- .container -->

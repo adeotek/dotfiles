@@ -65,7 +65,6 @@ if [[ "$DRY_RUN" -ne "1" ]]; then
       if [[ "$CURRENT_OS_ID" != "fedora" ]]; then
         cecho "yellow" "Skipping eza for RHEL-based distros due to missing package"
       else
-        sudo dnf copr enable alternateved/eza -y
         sudo dnf install -y eza
       fi
       ;;
